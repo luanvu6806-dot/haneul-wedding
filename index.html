@@ -1914,6 +1914,8 @@
 
     let daBatNhacLanDau = false;
     let nguoiDungChuDongTat = false;
+    let dangChoPhat = false;
+    let lanThuCuonCuoi = 0;
 
     function capNhatGiaoDienPhat(dangPhat) {
       if (dangPhat) {
@@ -1929,7 +1931,7 @@
       }
     }
 
-    const suKienTuongTacDau = ['click', 'touchend', 'pointerup', 'keydown', 'scroll', 'wheel'];
+    const suKienTuongTacDau = ['click', 'mousedown', 'touchend', 'pointerup', 'keydown', 'scroll', 'wheel'];
 
     function goBoLangNgheTuDongPhat() {
       suKienTuongTacDau.forEach((suKien) => {
@@ -1940,19 +1942,23 @@
     function thuPhatNhacNen() {
       if (!nhacNen || !nhacNen.paused) return;
       nhacNen.volume = 1;
+      dangChoPhat = true;
       const ketQua = nhacNen.play();
       if (ketQua !== undefined) {
         ketQua
           .then(() => {
+            dangChoPhat = false;
             daBatNhacLanDau = true;
             goBoLangNgheTuDongPhat();
             capNhatGiaoDienPhat(true);
           })
           .catch(() => {
+            dangChoPhat = false;
             daBatNhacLanDau = false;
             capNhatGiaoDienPhat(false);
           });
       } else {
+        dangChoPhat = false;
         daBatNhacLanDau = true;
         goBoLangNgheTuDongPhat();
         capNhatGiaoDienPhat(true);
@@ -1962,6 +1968,14 @@
     function kichHoatNhacLanDau(e) {
       if (daBatNhacLanDau || nguoiDungChuDongTat) return;
       if (e && e.target instanceof Node && nutAmThanh && nutAmThanh.contains(e.target)) return;
+
+      // Tránh gọi play() dồn dập khi cuộn mượt trên máy tính gây ngắt Promise (AbortError)
+      if (e && (e.type === 'scroll' || e.type === 'wheel')) {
+        const bayGio = Date.now();
+        if (dangChoPhat || bayGio - lanThuCuonCuoi < 200) return;
+        lanThuCuonCuoi = bayGio;
+      }
+
       thuPhatNhacNen();
     }
 
@@ -1969,14 +1983,22 @@
       nhacNen.addEventListener('play', () => capNhatGiaoDienPhat(true));
       nhacNen.addEventListener('pause', () => capNhatGiaoDienPhat(false));
       nhacNen.addEventListener('error', () => {
+        dangChoPhat = false;
         console.warn('Không thể tải file nhạc nền ./public/music.mp3');
         capNhatGiaoDienPhat(false);
       });
 
-      // Lắng nghe capture + passive để nhận tương tác hợp lệ trên mobile & máy tính mà vẫn cuộn mượt
+      // Lắng nghe capture + passive để nhận cuộn trang & tương tác trên máy tính và điện thoại mượt mà
       suKienTuongTacDau.forEach((suKien) => {
         window.addEventListener(suKien, kichHoatNhacLanDau, { capture: true, passive: true });
       });
+
+      // Thử tự phát khi tải trang (nếu trình duyệt máy tính đã cấp quyền phát âm thanh)
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', thuPhatNhacNen, { once: true });
+      } else {
+        thuPhatNhacNen();
+      }
     }
 
     // Nút tròn bật/tắt nhạc ở góc dưới màn hình
