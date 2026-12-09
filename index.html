@@ -1929,7 +1929,7 @@
       }
     }
 
-    const suKienTuongTacDau = ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown'];
+    const suKienTuongTacDau = ['click', 'touchend', 'pointerup', 'keydown', 'scroll', 'wheel'];
 
     function goBoLangNgheTuDongPhat() {
       suKienTuongTacDau.forEach((suKien) => {
@@ -1949,6 +1949,7 @@
             capNhatGiaoDienPhat(true);
           })
           .catch(() => {
+            daBatNhacLanDau = false;
             capNhatGiaoDienPhat(false);
           });
       } else {
@@ -1960,7 +1961,7 @@
 
     function kichHoatNhacLanDau(e) {
       if (daBatNhacLanDau || nguoiDungChuDongTat) return;
-      if (e && nutAmThanh && nutAmThanh.contains(e.target)) return;
+      if (e && e.target instanceof Node && nutAmThanh && nutAmThanh.contains(e.target)) return;
       thuPhatNhacNen();
     }
 
@@ -1972,7 +1973,7 @@
         capNhatGiaoDienPhat(false);
       });
 
-      // Lắng nghe capture + passive để nhận chạm đầu tiên trên mọi phần tử mà vẫn cuộn mượt trên điện thoại
+      // Lắng nghe capture + passive để nhận tương tác hợp lệ trên mobile & máy tính mà vẫn cuộn mượt
       suKienTuongTacDau.forEach((suKien) => {
         window.addEventListener(suKien, kichHoatNhacLanDau, { capture: true, passive: true });
       });
@@ -1985,7 +1986,6 @@
 
       if (!nhacNen.paused) {
         nguoiDungChuDongTat = true;
-        daBatNhacLanDau = true;
         goBoLangNgheTuDongPhat();
         nhacNen.pause();
         capNhatGiaoDienPhat(false);
