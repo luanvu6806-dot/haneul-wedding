@@ -301,7 +301,7 @@
 
   <button id="nut-am-thanh" type="button" aria-label="Bật hoặc tắt nhạc nền" title="Bật / Tắt nhạc nền"
     class="fixed bottom-5 right-5 md:bottom-6 md:right-6 z-50 group flex items-center justify-center w-11 h-11 rounded-full kinh-mo-toi text-vangDong hover:text-white transition-all duration-300 shadow-xl border border-vangDong/35 hover:border-vangDong cursor-pointer select-none"
-    style="-webkit-tap-highlight-color: transparent;">
+    style="-webkit-tap-highlight-color: transparent; touch-action: manipulation;">
     <span id="vong-song-nhac" class="hidden absolute inset-0 rounded-full border border-vangDong/40 animate-ping pointer-events-none"></span>
     <span id="bieu-tuong-tat" class="flex items-center justify-center">
       <i data-lucide="volume-x" class="w-4 h-4"></i>
@@ -1760,7 +1760,6 @@
 
     let daBatNhacLanDau = false;
     let nguoiDungChuDongTat = false;
-    let dangThuPhat = false;
 
     function capNhatGiaoDienPhat(dangPhat) {
       if (dangPhat) {
@@ -1780,29 +1779,25 @@
 
     function goBoLangNgheTuDongPhat() {
       suKienTuongTacDau.forEach((suKien) => {
-        window.removeEventListener(suKien, kichHoatNhacLanDau);
+        window.removeEventListener(suKien, kichHoatNhacLanDau, { capture: true });
       });
     }
 
     function thuPhatNhacNen() {
-      if (!nhacNen || dangThuPhat) return;
-      dangThuPhat = true;
+      if (!nhacNen || !nhacNen.paused) return;
       nhacNen.volume = 1;
       const ketQua = nhacNen.play();
       if (ketQua !== undefined) {
         ketQua
           .then(() => {
-            dangThuPhat = false;
             daBatNhacLanDau = true;
             goBoLangNgheTuDongPhat();
             capNhatGiaoDienPhat(true);
           })
           .catch(() => {
-            dangThuPhat = false;
             capNhatGiaoDienPhat(false);
           });
       } else {
-        dangThuPhat = false;
         daBatNhacLanDau = true;
         goBoLangNgheTuDongPhat();
         capNhatGiaoDienPhat(true);
@@ -1823,13 +1818,10 @@
         capNhatGiaoDienPhat(false);
       });
 
-      // Lắng nghe passive để đảm bảo lướt/cuộn trên điện thoại luôn mượt mà
+      // Lắng nghe capture + passive để nhận chạm đầu tiên trên mọi phần tử mà vẫn cuộn mượt trên điện thoại
       suKienTuongTacDau.forEach((suKien) => {
-        window.addEventListener(suKien, kichHoatNhacLanDau, { passive: true });
+        window.addEventListener(suKien, kichHoatNhacLanDau, { capture: true, passive: true });
       });
-
-      // Thử phát nhẹ khi mở trang (nếu trình duyệt cho phép)
-      thuPhatNhacNen();
     }
 
     // Nút tròn bật/tắt nhạc ở góc dưới màn hình
