@@ -295,25 +295,21 @@
   <div id="dom-sang-con-tro" class="fixed w-[380px] h-[380px] rounded-full pointer-events-none z-[10] -translate-x-1/2 -translate-y-1/2 opacity-0 transition-opacity duration-700 blur-[85px]" style="background: radial-gradient(circle, rgba(197, 168, 128, 0.1) 0%, rgba(197, 168, 128, 0.02) 48%, transparent 70%);" aria-hidden="true"></div>
 
   <!-- =========================================================================
-       1. NÚT BẬT TẮT NHẠC NỀN BÀI HÁT (YouTube: Rước Nàng - Bìn)
+       1. NHẠC NỀN HTML5 AUDIO & NÚT BẬT/TẮT GỌN GÀNG Ở GÓC DƯỚI
        ========================================================================= -->
-  <div class="fixed bottom-6 right-6 z-50 flex items-center gap-3">
-    <div id="chu-thich-am-thanh"
-      class="hidden md:flex items-center text-[10px] tracking-widest uppercase bg-nenToi/90 text-vangDong-nhat border border-vangDong/30 px-3.5 py-1.5 rounded-full shadow-2xl backdrop-blur-md transition-opacity duration-300">
-      <span id="van-ban-am-thanh">Nhạc cưới: Rước Nàng (Tự Động Phát)</span>
-    </div>
-    <button id="nut-am-thanh" aria-label="Bật tắt bài hát Rước Nàng" title="Bật / Tắt bài hát Rước Nàng - Bìn"
-      class="group relative flex items-center justify-center w-12 h-12 rounded-full kinh-mo-toi text-vangDong hover:text-white transition-all duration-300 shadow-xl border border-vangDong/30 hover:border-vangDong cursor-pointer">
-      <span class="absolute inset-0 rounded-full border border-vangDong/20 group-hover:scale-110 transition-transform duration-500"></span>
-      <i id="bieu-tuong-tat" data-lucide="volume-x" class="w-4 h-4 hidden"></i>
-      <i id="bieu-tuong-bat" data-lucide="music" class="w-4 h-4 animate-pulse"></i>
-    </button>
-  </div>
+  <audio id="nhac-nen" src="./public/music.mp3" loop preload="auto"></audio>
 
-  <!-- Khung phát YouTube tự động (bài hát Rước Nàng - Bìn, video zYCZgI57xw4) -->
-  <div id="hop-phat-youtube" style="position:fixed;bottom:0;right:0;width:200px;height:200px;pointer-events:none;z-index:-100;opacity:0.001;overflow:hidden;" aria-hidden="true">
-    <div id="trinh-phat-youtube"></div>
-  </div>
+  <button id="nut-am-thanh" type="button" aria-label="Bật hoặc tắt nhạc nền" title="Bật / Tắt nhạc nền"
+    class="fixed bottom-5 right-5 md:bottom-6 md:right-6 z-50 group flex items-center justify-center w-11 h-11 rounded-full kinh-mo-toi text-vangDong hover:text-white transition-all duration-300 shadow-xl border border-vangDong/35 hover:border-vangDong cursor-pointer select-none"
+    style="-webkit-tap-highlight-color: transparent;">
+    <span id="vong-song-nhac" class="hidden absolute inset-0 rounded-full border border-vangDong/40 animate-ping pointer-events-none"></span>
+    <span id="bieu-tuong-tat" class="flex items-center justify-center">
+      <i data-lucide="volume-x" class="w-4 h-4"></i>
+    </span>
+    <span id="bieu-tuong-bat" class="hidden flex items-center justify-center">
+      <i data-lucide="music" class="w-4 h-4 animate-pulse"></i>
+    </span>
+  </button>
 
   <!-- Nút cuộn về đầu trang -->
   <button id="nut-ve-dau-trang" aria-label="Về đầu trang"
@@ -1753,173 +1749,103 @@
     });
 
     // =========================================================================
-    // TỰ ĐỘNG PHÁT NHẠC NỀN: BÀI HÁT "RƯỚC NÀNG - BÌN" (YouTube IFrame API)
-    // Đường dẫn: https://www.youtube.com/watch?v=zYCZgI57xw4
+    // 9. NHẠC NỀN HTML5 AUDIO (./public/music.mp3)
+    // Tự động phát khi khách chạm / tương tác lần đầu trên điện thoại & máy tính
     // =========================================================================
-    const MA_VIDEO_YOUTUBE = 'zYCZgI57xw4';
-    let trinhPhatYoutube = null;
-    let daSanSangYoutube = false;
-    let dangPhatNhac = false;
-
+    const nhacNen = document.getElementById('nhac-nen');
     const nutAmThanh = document.getElementById('nut-am-thanh');
     const bieuTuongTat = document.getElementById('bieu-tuong-tat');
     const bieuTuongBat = document.getElementById('bieu-tuong-bat');
-    const vanBanAmThanh = document.getElementById('van-ban-am-thanh');
+    const vongSongNhac = document.getElementById('vong-song-nhac');
+
+    let daBatNhacLanDau = false;
+    let nguoiDungChuDongTat = false;
+    let dangThuPhat = false;
 
     function capNhatGiaoDienPhat(dangPhat) {
-      dangPhatNhac = dangPhat;
       if (dangPhat) {
         bieuTuongTat.classList.add('hidden');
         bieuTuongBat.classList.remove('hidden');
-        vanBanAmThanh.textContent = "Nhạc cưới: Rước Nàng (Đang Bật)";
+        vongSongNhac.classList.remove('hidden');
+        nutAmThanh.setAttribute('aria-pressed', 'true');
       } else {
         bieuTuongTat.classList.remove('hidden');
         bieuTuongBat.classList.add('hidden');
-        vanBanAmThanh.textContent = "Nhạc cưới: Rước Nàng (Đang Tắt)";
+        vongSongNhac.classList.add('hidden');
+        nutAmThanh.setAttribute('aria-pressed', 'false');
       }
     }
 
-    let daCuonTrang = false;
-    let nguoiDungChuDongTat = false;
+    const suKienTuongTacDau = ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown'];
 
-    // Định nghĩa hàm khởi tạo trình phát trước để tránh lỗi race condition khi API tải xong
-    window.onYouTubeIframeAPIReady = function () {
-      khoiTaoTrinhPhatYouTube();
-    };
+    function goBoLangNgheTuDongPhat() {
+      suKienTuongTacDau.forEach((suKien) => {
+        window.removeEventListener(suKien, kichHoatNhacLanDau);
+      });
+    }
 
-    function khoiTaoTrinhPhatYouTube() {
-      if (trinhPhatYoutube) return;
-      try {
-        const cauHinhPhat = {
-          'autoplay': 1,
-          'mute': 1, // Bắt đầu ở chế độ im lặng để 100% trình duyệt cho phép tự động phát
-          'controls': 0,
-          'loop': 1,
-          'playlist': MA_VIDEO_YOUTUBE,
-          'playsinline': 1,
-          'rel': 0,
-          'modestbranding': 1,
-          'enablejsapi': 1
-        };
-
-        // Chỉ bổ sung origin khi truy cập qua giao thức http/https, tránh lỗi origin=undefined trên file://
-        if (window.location.protocol && window.location.protocol.startsWith('http') && window.location.origin) {
-          cauHinhPhat.origin = window.location.origin;
-        }
-
-        trinhPhatYoutube = new YT.Player('trinh-phat-youtube', {
-          height: '200',
-          width: '200',
-          videoId: MA_VIDEO_YOUTUBE,
-          playerVars: cauHinhPhat,
-          events: {
-            'onReady': onPlayerReady,
-            'onStateChange': onPlayerStateChange,
-            'onError': onPlayerError
-          }
-        });
-      } catch (loi) {
-        console.warn("Đang chuẩn bị trình phát bài hát:", loi);
+    function thuPhatNhacNen() {
+      if (!nhacNen || dangThuPhat) return;
+      dangThuPhat = true;
+      nhacNen.volume = 1;
+      const ketQua = nhacNen.play();
+      if (ketQua !== undefined) {
+        ketQua
+          .then(() => {
+            dangThuPhat = false;
+            daBatNhacLanDau = true;
+            goBoLangNgheTuDongPhat();
+            capNhatGiaoDienPhat(true);
+          })
+          .catch(() => {
+            dangThuPhat = false;
+            capNhatGiaoDienPhat(false);
+          });
+      } else {
+        dangThuPhat = false;
+        daBatNhacLanDau = true;
+        goBoLangNgheTuDongPhat();
+        capNhatGiaoDienPhat(true);
       }
     }
 
-    function onPlayerReady(event) {
-      daSanSangYoutube = true;
-      try {
-        event.target.mute();
-        event.target.playVideo();
-        // Nếu người dùng đã cuộn trang hoặc trang đang ở vị trí cuộn, bật tiếng 100% ngay
-        if (daCuonTrang || window.scrollY > 10) {
-          event.target.unMute();
-          event.target.setVolume(100);
-          capNhatGiaoDienPhat(true);
-        } else {
-          capNhatGiaoDienPhat(false);
-        }
-      } catch (e) {
-        console.warn("Khởi động phát ban đầu:", e);
-      }
+    function kichHoatNhacLanDau(e) {
+      if (daBatNhacLanDau || nguoiDungChuDongTat) return;
+      if (e && nutAmThanh && nutAmThanh.contains(e.target)) return;
+      thuPhatNhacNen();
     }
 
-    function onPlayerStateChange(event) {
-      // 1: PLAYING, 2: PAUSED, 0: ENDED, 3: BUFFERING
-      if (event.data === 1) {
-        if (trinhPhatYoutube && trinhPhatYoutube.isMuted && !trinhPhatYoutube.isMuted()) {
-          capNhatGiaoDienPhat(true);
-        }
-      } else if (event.data === 2 || event.data === 0) {
+    if (nhacNen) {
+      nhacNen.addEventListener('play', () => capNhatGiaoDienPhat(true));
+      nhacNen.addEventListener('pause', () => capNhatGiaoDienPhat(false));
+      nhacNen.addEventListener('error', () => {
+        console.warn('Không thể tải file nhạc nền ./public/music.mp3');
         capNhatGiaoDienPhat(false);
-      }
+      });
+
+      // Lắng nghe passive để đảm bảo lướt/cuộn trên điện thoại luôn mượt mà
+      suKienTuongTacDau.forEach((suKien) => {
+        window.addEventListener(suKien, kichHoatNhacLanDau, { passive: true });
+      });
+
+      // Thử phát nhẹ khi mở trang (nếu trình duyệt cho phép)
+      thuPhatNhacNen();
     }
 
-    function onPlayerError(event) {
-      console.warn("Lỗi YouTube Player API mã:", event.data);
-    }
-
-    // Nạp thư viện YouTube API an toàn
-    if (window.YT && window.YT.Player) {
-      khoiTaoTrinhPhatYouTube();
-    } else if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
-      const theScript = document.createElement('script');
-      theScript.src = "https://www.youtube.com/iframe_api";
-      document.head.appendChild(theScript);
-    }
-
-    // =========================================================================
-    // MÃ PHÁT ÂM THANH KHI CUỘN TRANG (Scroll Audio Trigger)
-    // Tự động bật bài hát "Rước Nàng - Bìn" ở mức 100% ngay khi cuộn trang
-    // =========================================================================
-    function phatNhacKhiCuonTrang() {
-      if (nguoiDungChuDongTat) return; // Nếu người dùng đã chủ động bấm tắt thì không tự bật lại khi cuộn
-      daCuonTrang = true;
-
-      if (trinhPhatYoutube && daSanSangYoutube) {
-        try {
-          trinhPhatYoutube.unMute();
-          trinhPhatYoutube.setVolume(100);
-          trinhPhatYoutube.playVideo();
-          capNhatGiaoDienPhat(true);
-        } catch (loi) {
-          console.warn("Lỗi phát nhạc khi cuộn trang:", loi);
-        }
-      }
-    }
-
-    // Lắng nghe sự kiện cuộn trang từ mọi thao tác (lăn chuột, lướt ngón tay trên điện thoại, phím cuộn)
-    window.addEventListener('scroll', phatNhacKhiCuonTrang, { passive: true });
-    window.addEventListener('wheel', phatNhacKhiCuonTrang, { passive: true });
-    window.addEventListener('touchmove', phatNhacKhiCuonTrang, { passive: true });
-
-    // Bổ sung các tương tác chạm, click, nhấn phím bất kỳ
-    ['click', 'touchstart', 'mousedown', 'keydown'].forEach(kieuSuKien => {
-      window.addEventListener(kieuSuKien, phatNhacKhiCuonTrang, { once: true, passive: true });
-    });
-
-    // Nút điều khiển âm thanh thủ công ở góc dưới màn hình
+    // Nút tròn bật/tắt nhạc ở góc dưới màn hình
     nutAmThanh.addEventListener('click', (e) => {
       e.stopPropagation();
-      daCuonTrang = true;
-      if (trinhPhatYoutube && daSanSangYoutube) {
-        try {
-          const trangThai = trinhPhatYoutube.getPlayerState ? trinhPhatYoutube.getPlayerState() : -1;
-          const dangImLang = trinhPhatYoutube.isMuted ? trinhPhatYoutube.isMuted() : false;
-          if (trangThai === 1 && !dangImLang) {
-            nguoiDungChuDongTat = true; // Ghi nhận người dùng chủ động tắt
-            trinhPhatYoutube.pauseVideo();
-            capNhatGiaoDienPhat(false);
-          } else {
-            nguoiDungChuDongTat = false; // Bật lại âm thanh
-            trinhPhatYoutube.unMute();
-            trinhPhatYoutube.setVolume(100);
-            trinhPhatYoutube.playVideo();
-            capNhatGiaoDienPhat(true);
-          }
-        } catch (loi) {
-          console.warn("Thao tác trình phát âm thanh:", loi);
-        }
+      if (!nhacNen) return;
+
+      if (!nhacNen.paused) {
+        nguoiDungChuDongTat = true;
+        daBatNhacLanDau = true;
+        goBoLangNgheTuDongPhat();
+        nhacNen.pause();
+        capNhatGiaoDienPhat(false);
       } else {
         nguoiDungChuDongTat = false;
-        capNhatGiaoDienPhat(true);
+        thuPhatNhacNen();
       }
     });
 

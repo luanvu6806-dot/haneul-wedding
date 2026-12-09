@@ -1,0 +1,2187 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haneul Wedding | Phóng Sự Cưới Nghệ Thuật &amp; Cảm Xúc Chân Thực</title>
+  <meta name="description"
+    content="Haneul Wedding - Dịch vụ chụp ảnh phóng sự cưới cao cấp. Bắt trọn khoảnh khắc vô giá, nụ cười và giọt nước mắt hạnh phúc trọn vẹn trong ngày trọng đại." />
+
+  <!-- Phông chữ Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@200;300;400;500;600;700&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            nenToi: '#0C0C0E',
+            thanChi: '#16161A',
+            beMatToi: '#1C1C22',
+            trangNga: '#FDFBF7',
+            kemAm: '#FAF7F2',
+            vangDong: {
+              DEFAULT: '#C5A880',
+              nhat: '#DFC7A7',
+              dam: '#9E825D',
+              anhKim: '#D4AF37'
+            },
+            chuSang: '#EDEDED',
+            xamNhat: '#A3A3A3',
+            xamMo: '#737373'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            tieuDe: ['"Playfair Display"', 'serif'],
+            chuKy: ['"Pinyon Script"', 'cursive'],
+            sans: ['"Montserrat"', 'sans-serif']
+          },
+          letterSpacing: {
+            rongRai: '0.22em',
+            ratRong: '0.32em'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Bộ biểu tượng Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Thanh cuộn tùy chỉnh */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #0C0C0E;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #2E2D2A;
+      border-radius: 3px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C5A880;
+    }
+
+    /* Vùng chọn văn bản */
+    ::selection {
+      background: #C5A880;
+      color: #0C0C0E;
+    }
+
+    /* Hạt phim điện ảnh */
+    .hat-phim {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+    }
+
+    /* Hiệu ứng chuyển động phóng to chậm */
+    @keyframes chuyenDongCham {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    .phong-to-cham {
+      animation: chuyenDongCham 26s ease-in-out infinite alternate;
+    }
+
+    /* Hiệu ứng kính mờ tối màu */
+    .kinh-mo-toi {
+      background: rgba(14, 14, 18, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(197, 168, 128, 0.18);
+    }
+
+    .the-kinh {
+      background: linear-gradient(135deg, rgba(28, 28, 34, 0.88) 0%, rgba(18, 18, 22, 0.98) 100%);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(197, 168, 128, 0.16);
+    }
+
+    .the-kinh:hover {
+      border-color: rgba(197, 168, 128, 0.45);
+      box-shadow: 0 12px 35px -10px rgba(197, 168, 128, 0.18);
+    }
+
+    /* Phóng to ảnh khi di chuột */
+    .hop-chua-anh {
+      overflow: hidden;
+    }
+
+    .hop-chua-anh img {
+      transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), filter 0.8s ease;
+    }
+
+    .hop-chua-anh:hover img {
+      transform: scale(1.06);
+    }
+
+    /* Đường trục hành trình ngày cưới */
+    .truc-thoi-gian::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      background: linear-gradient(180deg, rgba(197,168,128,0.1) 0%, rgba(197,168,128,0.55) 50%, rgba(197,168,128,0.1) 100%);
+      transform: translateX(-50%);
+    }
+
+    @media (max-width: 768px) {
+      .truc-thoi-gian::before {
+        left: 24px;
+      }
+    }
+
+    /* =========================================================================
+       HỆ THỐNG HIỆU ỨNG ĐỘNG KHI CUỘN TRANG (Scroll Reveal System)
+       ========================================================================= */
+    .cuon-len, .cuon-trai, .cuon-phai, .cuon-phong-to {
+      opacity: 0;
+      will-change: transform, opacity;
+      transition: opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1), transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .cuon-len {
+      transform: translateY(45px);
+    }
+
+    .cuon-trai {
+      transform: translateX(-45px);
+    }
+
+    .cuon-phai {
+      transform: translateX(45px);
+    }
+
+    .cuon-phong-to {
+      transform: scale(0.93);
+    }
+
+    /* Trạng thái khi phần tử cuộn vào tầm nhìn */
+    .da-hien-ra {
+      opacity: 1 !important;
+      transform: translate(0) scale(1) !important;
+    }
+
+    /* Độ trễ phân tầng xuất hiện (Stagger delays) */
+    .tre-100 { transition-delay: 120ms; }
+    .tre-200 { transition-delay: 240ms; }
+    .tre-300 { transition-delay: 360ms; }
+    .tre-400 { transition-delay: 480ms; }
+
+    /* =========================================================================
+       HIỆU ỨNG ÁNH SÁNG NỀN CHUYỂN ĐỘNG (Dynamic Ambient Auroras)
+       ========================================================================= */
+    @keyframes luonSang1 {
+      0% {
+        transform: translate(0px, 0px) scale(1);
+        opacity: 0.28;
+      }
+      33% {
+        transform: translate(55px, -35px) scale(1.15);
+        opacity: 0.45;
+      }
+      66% {
+        transform: translate(-35px, 40px) scale(0.92);
+        opacity: 0.32;
+      }
+      100% {
+        transform: translate(0px, 0px) scale(1);
+        opacity: 0.28;
+      }
+    }
+
+    @keyframes luonSang2 {
+      0% {
+        transform: translate(0px, 0px) scale(1.1);
+        opacity: 0.35;
+      }
+      33% {
+        transform: translate(-45px, 40px) scale(0.94);
+        opacity: 0.24;
+      }
+      66% {
+        transform: translate(40px, -30px) scale(1.16);
+        opacity: 0.42;
+      }
+      100% {
+        transform: translate(0px, 0px) scale(1.1);
+        opacity: 0.35;
+      }
+    }
+
+    @keyframes luonSang3 {
+      0% {
+        transform: translate(0px, 0px) scale(0.95);
+        opacity: 0.25;
+      }
+      50% {
+        transform: translate(45px, 35px) scale(1.22);
+        opacity: 0.42;
+      }
+      100% {
+        transform: translate(0px, 0px) scale(0.95);
+        opacity: 0.25;
+      }
+    }
+
+    .anh-sang-dong-1 {
+      animation: luonSang1 18s ease-in-out infinite alternate;
+      will-change: transform, opacity;
+    }
+
+    .anh-sang-dong-2 {
+      animation: luonSang2 24s ease-in-out infinite alternate;
+      will-change: transform, opacity;
+    }
+
+    .anh-sang-dong-3 {
+      animation: luonSang3 20s ease-in-out infinite alternate;
+      will-change: transform, opacity;
+    }
+
+    /* Hỗ trợ giảm chuyển động nếu thiết bị yêu cầu */
+    @media (prefers-reduced-motion: reduce) {
+      .cuon-len, .cuon-trai, .cuon-phai, .cuon-phong-to {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .anh-sang-dong-1, .anh-sang-dong-2, .anh-sang-dong-3 {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-nenToi text-chuSang font-sans antialiased selection:bg-vangDong selection:text-nenToi relative overflow-x-hidden hat-phim">
+
+  <!-- Màn hình tải trang nghệ thuật cao cấp (Luxury Preloader) -->
+  <div id="man-hinh-cho" class="fixed inset-0 z-[10000] bg-nenToi flex flex-col items-center justify-center transition-all duration-700 pointer-events-auto">
+    <div class="relative flex flex-col items-center select-none">
+      <!-- Vòng xoay ánh kim vàng đồng thanh lịch -->
+      <div class="relative w-20 h-20 mb-6 flex items-center justify-center">
+        <div class="absolute inset-0 rounded-full border border-vangDong/20"></div>
+        <div class="absolute inset-0 rounded-full border-t border-vangDong animate-spin" style="animation-duration: 1.2s;"></div>
+        <i data-lucide="camera" class="w-6 h-6 text-vangDong animate-pulse"></i>
+      </div>
+      <span class="font-serif text-2xl md:text-3xl text-trangNga tracking-[0.25em] font-light mb-2">HANEUL</span>
+      <span class="text-[10px] uppercase tracking-ratRong text-vangDong font-light">Phóng Sự Cưới Nghệ Thuật</span>
+      <div class="w-16 h-[1px] bg-gradient-to-r from-transparent via-vangDong/60 to-transparent mt-4"></div>
+    </div>
+  </div>
+
+  <!-- Thanh tiến trình cuộn trang màu vàng đồng sang trọng -->
+  <div id="thanh-tien-trinh-cuon" class="fixed top-0 left-0 h-[2.5px] bg-gradient-to-r from-vangDong-dam via-vangDong to-vangDong-nhat z-[9999] pointer-events-none transition-all duration-75" style="width: 0%;"></div>
+
+  <!-- Hiệu ứng nền: Bụi vàng / Đom đóm lơ lửng chuyển động (Golden Stardust Particle Canvas) -->
+  <canvas id="nen-hat-vang" class="fixed inset-0 pointer-events-none z-[15] w-full h-full" style="mix-blend-mode: screen; opacity: 0.75;" aria-hidden="true"></canvas>
+
+  <!-- Hiệu ứng nền: Đốm sáng vàng ấm chuyển động theo con trỏ chuột (Ambient Cursor Light) -->
+  <div id="dom-sang-con-tro" class="fixed w-[380px] h-[380px] rounded-full pointer-events-none z-[10] -translate-x-1/2 -translate-y-1/2 opacity-0 transition-opacity duration-700 blur-[85px]" style="background: radial-gradient(circle, rgba(197, 168, 128, 0.1) 0%, rgba(197, 168, 128, 0.02) 48%, transparent 70%);" aria-hidden="true"></div>
+
+  <!-- =========================================================================
+       1. NÚT BẬT TẮT NHẠC NỀN BÀI HÁT (YouTube: Rước Nàng - Bìn)
+       ========================================================================= -->
+  <div class="fixed bottom-6 right-6 z-50 flex items-center gap-3">
+    <div id="chu-thich-am-thanh"
+      class="hidden md:flex items-center text-[10px] tracking-widest uppercase bg-nenToi/90 text-vangDong-nhat border border-vangDong/30 px-3.5 py-1.5 rounded-full shadow-2xl backdrop-blur-md transition-opacity duration-300">
+      <span id="van-ban-am-thanh">Nhạc cưới: Rước Nàng (Tự Động Phát)</span>
+    </div>
+    <button id="nut-am-thanh" aria-label="Bật tắt bài hát Rước Nàng" title="Bật / Tắt bài hát Rước Nàng - Bìn"
+      class="group relative flex items-center justify-center w-12 h-12 rounded-full kinh-mo-toi text-vangDong hover:text-white transition-all duration-300 shadow-xl border border-vangDong/30 hover:border-vangDong cursor-pointer">
+      <span class="absolute inset-0 rounded-full border border-vangDong/20 group-hover:scale-110 transition-transform duration-500"></span>
+      <i id="bieu-tuong-tat" data-lucide="volume-x" class="w-4 h-4 hidden"></i>
+      <i id="bieu-tuong-bat" data-lucide="music" class="w-4 h-4 animate-pulse"></i>
+    </button>
+  </div>
+
+  <!-- Khung phát YouTube tự động (bài hát Rước Nàng - Bìn, video zYCZgI57xw4) -->
+  <div id="hop-phat-youtube" style="position:fixed;bottom:0;right:0;width:200px;height:200px;pointer-events:none;z-index:-100;opacity:0.001;overflow:hidden;" aria-hidden="true">
+    <div id="trinh-phat-youtube"></div>
+  </div>
+
+  <!-- Nút cuộn về đầu trang -->
+  <button id="nut-ve-dau-trang" aria-label="Về đầu trang"
+    class="fixed bottom-6 left-6 z-50 w-11 h-11 rounded-full kinh-mo-toi text-xamNhat hover:text-vangDong flex items-center justify-center opacity-0 pointer-events-none transition-all duration-500 hover:scale-105 border border-white/10 hover:border-vangDong/40 shadow-lg">
+    <i data-lucide="arrow-up" class="w-4 h-4"></i>
+  </button>
+
+  <!-- =========================================================================
+       2. THANH ĐIỀU HƯỚNG (Đầu trang)
+       ========================================================================= -->
+  <header id="thanh-dau-trang"
+    class="fixed top-0 left-0 w-full z-40 transition-all duration-500 py-6 px-6 md:px-12 lg:px-20 border-b border-transparent">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+
+      <!-- Tên thương hiệu / Biểu trưng -->
+      <a href="#dau-trang" class="group flex flex-col items-start tracking-wider">
+        <span class="font-serif text-2xl md:text-3xl font-light text-trangNga tracking-[0.2em] group-hover:text-vangDong transition-colors duration-300">
+          HANEUL WEDDING
+        </span>
+        <span class="text-[9px] uppercase tracking-ratRong text-vangDong font-sans font-light -mt-1 group-hover:text-trangNga transition-colors">
+          Phóng Sự Cưới Nghệ Thuật
+        </span>
+      </a>
+
+      <!-- Menu liên kết trên máy tính -->
+      <nav class="hidden lg:flex items-center space-x-9 text-[11px] uppercase tracking-rongRai text-xamNhat font-medium">
+        <a href="#dau-trang"
+          class="hover:text-vangDong-nhat transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-vangDong hover:after:w-full after:transition-all after:duration-300">
+          Trang Chủ
+        </a>
+        <a href="#hanh-trinh"
+          class="hover:text-vangDong-nhat transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-vangDong hover:after:w-full after:transition-all after:duration-300">
+          Hành Trình Ngày Cưới
+        </a>
+        <a href="#bo-anh-tieu-bieu"
+          class="hover:text-vangDong-nhat transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-vangDong hover:after:w-full after:transition-all after:duration-300">
+          Phóng Sự Tiêu Biểu
+        </a>
+        <a href="#triet-ly"
+          class="hover:text-vangDong-nhat transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-vangDong hover:after:w-full after:transition-all after:duration-300">
+          Triết Lý Nghệ Thuật
+        </a>
+        <a href="#bang-gia"
+          class="hover:text-vangDong-nhat transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-vangDong hover:after:w-full after:transition-all after:duration-300">
+          Gói Dịch Vụ
+        </a>
+        <a href="#lien-he"
+          class="hover:text-vangDong-nhat transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-vangDong hover:after:w-full after:transition-all after:duration-300">
+          Liên Hệ
+        </a>
+      </nav>
+
+      <!-- Nút hành động nổi bật & Nút menu điện thoại -->
+      <div class="flex items-center space-x-5">
+        <a href="#lien-he"
+          class="hidden sm:inline-flex items-center justify-center px-6 py-2.5 text-[11px] uppercase tracking-widest text-trangNga border border-vangDong/40 hover:border-vangDong hover:text-vangDong transition-all duration-300 hover:shadow-[0_0_20px_rgba(197,168,128,0.2)]">
+          <span>Kiểm Tra Lịch Trống</span>
+        </a>
+
+        <!-- Nút mở menu trên điện thoại -->
+        <button id="nut-mo-menu" aria-label="Mở danh mục điều hướng"
+          class="lg:hidden text-chuSang hover:text-vangDong p-2 transition-colors">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Bảng điều hướng trượt trên điện thoại -->
+  <div id="bang-menu-di-dong"
+    class="fixed inset-0 z-50 bg-nenToi/95 backdrop-blur-2xl transition-all duration-500 opacity-0 pointer-events-none flex flex-col justify-between p-8 md:p-14">
+    <div class="flex items-center justify-between border-b border-white/10 pb-6">
+      <div class="flex flex-col">
+        <span class="font-serif text-2xl text-trangNga tracking-[0.2em]">HANEUL WEDDING</span>
+        <span class="text-[9px] uppercase tracking-ratRong text-vangDong font-sans font-light">Phóng Sự Cưới Nghệ Thuật</span>
+      </div>
+      <button id="nut-dong-menu" aria-label="Đóng danh mục" class="text-xamNhat hover:text-white p-2">
+        <i data-lucide="x" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <nav class="flex flex-col space-y-6 my-auto text-left">
+      <a href="#dau-trang"
+        class="lien-ket-di-dong font-serif text-3xl text-chuSang/90 hover:text-vangDong transition-colors">
+        01. Trang Chủ
+      </a>
+      <a href="#hanh-trinh"
+        class="lien-ket-di-dong font-serif text-3xl text-chuSang/90 hover:text-vangDong transition-colors">
+        02. Hành Trình Ngày Cưới
+      </a>
+      <a href="#bo-anh-tieu-bieu"
+        class="lien-ket-di-dong font-serif text-3xl text-chuSang/90 hover:text-vangDong transition-colors">
+        03. Phóng Sự Tiêu Biểu
+      </a>
+      <a href="#triet-ly"
+        class="lien-ket-di-dong font-serif text-3xl text-chuSang/90 hover:text-vangDong transition-colors">
+        04. Triết Lý Nghệ Thuật
+      </a>
+      <a href="#bang-gia"
+        class="lien-ket-di-dong font-serif text-3xl text-chuSang/90 hover:text-vangDong transition-colors">
+        05. Gói Dịch Vụ &amp; Báo Giá
+      </a>
+      <a href="#lien-he"
+        class="lien-ket-di-dong font-serif text-3xl text-chuSang/90 hover:text-vangDong transition-colors">
+        06. Kiểm Tra Lịch &amp; Giữ Chỗ
+      </a>
+    </nav>
+
+    <div
+      class="border-t border-white/10 pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-xamNhat">
+      <div>
+        <p class="text-vangDong uppercase tracking-widest text-[10px]">Đường Dây Nóng Hỗ Trợ</p>
+        <p class="font-serif text-base text-chuSang">0908 192 888</p>
+      </div>
+      <div class="flex items-center space-x-6 text-chuSang">
+        <span>Hà Nội</span>
+        <span>·</span>
+        <span>Thành phố Hồ Chí Minh</span>
+        <span>·</span>
+        <span>Đà Lạt</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       3. KHU VỰC MỞ ĐẦU (Màn hình chính)
+       ========================================================================= -->
+  <section id="dau-trang" class="relative min-h-screen w-full flex items-center justify-center overflow-hidden">
+    
+    <!-- Hình nền khổ lớn đầy cảm xúc -->
+    <div class="absolute inset-0 z-0">
+      <div class="relative w-full h-full">
+        <img id="anh-bia-chinh"
+          src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2070&auto=format&fit=crop"
+          alt="Khoảnh khắc phóng sự cưới đầy cảm xúc của cô dâu chú rể"
+          class="w-full h-full object-cover object-center phong-to-cham brightness-[0.52] contrast-[1.12]" />
+        <!-- Lớp phủ tạo chiều sâu -->
+        <div class="absolute inset-0 bg-gradient-to-t from-nenToi via-nenToi/45 to-nenToi/65"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(12,12,14,0.75)_100%)]"></div>
+      </div>
+    </div>
+
+    <!-- Ánh sáng vàng đồng trang trí -->
+    <div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[650px] bg-vangDong/10 rounded-full blur-[150px] pointer-events-none"></div>
+
+    <!-- Nội dung tiêu đề chính -->
+    <div class="relative z-10 max-w-5xl mx-auto px-6 text-center pt-28 pb-16 flex flex-col items-center">
+
+      <!-- Huy hiệu thương hiệu -->
+      <div class="inline-flex items-center space-x-3 px-4 py-1.5 rounded-full border border-vangDong/30 bg-nenToi/65 backdrop-blur-md mb-8">
+        <span class="w-1.5 h-1.5 rounded-full bg-vangDong animate-ping"></span>
+        <span class="text-[10px] md:text-[11px] uppercase tracking-ratRong text-vangDong-nhat font-medium">
+          Haneul Wedding · Phóng Sự Cưới Chân Thực
+        </span>
+      </div>
+
+      <!-- Tiêu đề lớn -->
+      <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-light text-trangNga tracking-tight leading-[1.08] mb-6">
+        Khoảnh Khắc Vô Giá, <br />
+        <span class="italic font-normal text-vangDong-nhat">Cảm Xúc</span> Vẹn Nguyên.
+      </h1>
+
+      <!-- Đoạn giới thiệu ngắn -->
+      <p class="max-w-2xl text-sm sm:text-base md:text-lg text-chuSang/85 font-light leading-relaxed mb-10 tracking-wide font-sans">
+        Haneul Wedding lưu giữ trọn vẹn những nụ cười, giọt nước mắt hạnh phúc và từng khoảnh khắc chân thực nhất trong ngày trọng đại của hai bạn.
+      </p>
+
+      <!-- Các nút bấm hành động -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
+        <a href="#bo-anh-tieu-bieu"
+          class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 bg-vangDong text-nenToi font-medium text-xs uppercase tracking-widest hover:bg-vangDong-nhat transition-all duration-300 shadow-[0_4px_25px_rgba(197,168,128,0.25)]">
+          <span>Xem Các Bộ Ảnh</span>
+          <i data-lucide="arrow-down-right" class="w-4 h-4 ml-2"></i>
+        </a>
+        <a href="#lien-he"
+          class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 kinh-mo-toi text-chuSang hover:text-vangDong font-normal text-xs uppercase tracking-widest border border-white/20 hover:border-vangDong transition-all duration-300">
+          <i data-lucide="calendar" class="w-3.5 h-3.5 mr-2 text-vangDong"></i>
+          <span>Tư Vấn Trực Tiếp</span>
+        </a>
+      </div>
+
+      <!-- Cam kết giá trị -->
+      <div class="mt-16 sm:mt-20 pt-8 border-t border-white/10 w-full max-w-3xl flex flex-wrap items-center justify-between text-[10px] md:text-[11px] tracking-ratRong uppercase text-xamNhat">
+        <span>Không Gượng Gạo Tạo Dáng</span>
+        <span class="text-vangDong">·</span>
+        <span>100% Cảm Xúc Chân Thực</span>
+        <span class="text-vangDong">·</span>
+        <span>Ánh Sáng Điện Ảnh</span>
+        <span class="text-vangDong">·</span>
+        <span>Giao Ảnh Nhanh 24 Giờ</span>
+      </div>
+
+    </div>
+
+    <!-- Dấu hiệu cuộn trang -->
+    <a href="#triet-ly" aria-label="Cuộn xuống xem nội dung"
+      class="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center text-xamNhat/60 hover:text-vangDong transition-colors duration-300 group">
+      <span class="text-[9px] uppercase tracking-ratRong mb-2 group-hover:text-vangDong">Cuộn Trang</span>
+      <div class="w-[1px] h-8 bg-white/20 relative overflow-hidden">
+        <div class="w-full h-1/2 bg-vangDong absolute top-0 left-0 animate-[bounce_2s_infinite]"></div>
+      </div>
+    </a>
+
+  </section>
+
+  <!-- =========================================================================
+       4. TRIẾT LÝ CHỤP PHÓNG SỰ CƯỚI (Về chúng tôi)
+       ========================================================================= -->
+  <section id="triet-ly" class="py-28 md:py-36 px-6 md:px-12 lg:px-20 bg-thanChi border-t border-b border-white/5 relative overflow-hidden">
+    
+    <!-- Quầng sáng nền chuyển động hữu cơ -->
+    <div class="absolute top-10 -right-24 w-[500px] h-[500px] bg-vangDong/10 rounded-full blur-[140px] pointer-events-none anh-sang-dong-1"></div>
+    <div class="absolute bottom-10 -left-24 w-[450px] h-[450px] bg-vangDong/5 rounded-full blur-[130px] pointer-events-none anh-sang-dong-2"></div>
+
+    <div class="max-w-7xl mx-auto relative z-10">
+
+      <!-- Tiêu đề phân khúc -->
+      <div class="text-center max-w-3xl mx-auto mb-20 cuon-len">
+        <div class="flex items-center justify-center space-x-3 mb-3">
+          <span class="h-[1px] w-8 bg-vangDong"></span>
+          <span class="text-[11px] uppercase tracking-ratRong text-vangDong font-medium">Triết Lý Sáng Tạo</span>
+          <span class="h-[1px] w-8 bg-vangDong"></span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-light text-trangNga mb-6 leading-tight">
+          Nghệ Thuật Bắt Trọn <br />
+          <span class="italic text-vangDong-nhat">Cảm Xúc Chân Thực</span>
+        </h2>
+        <p class="text-sm md:text-base text-xamNhat font-light leading-relaxed">
+          Đám cưới của hai bạn là bản tình ca của cuộc đời, không phải một buổi chụp ảnh dàn dựng theo kịch bản. Chúng tôi có mặt để lưu giữ những rung cảm tự nhiên nhất.
+        </p>
+      </div>
+
+      <!-- 3 giá trị cốt lõi -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
+
+        <!-- Giá trị 1: Góc nhìn tinh tế -->
+        <div class="the-kinh p-8 md:p-10 border border-white/10 hover:border-vangDong/40 transition-all duration-500 group flex flex-col justify-between cuon-len tre-100">
+          <div>
+            <div class="w-14 h-14 rounded-full bg-vangDong/10 border border-vangDong/30 flex items-center justify-center text-vangDong mb-6 group-hover:scale-110 transition-transform">
+              <i data-lucide="eye" class="w-6 h-6"></i>
+            </div>
+            <span class="text-[10px] uppercase tracking-ratRong text-vangDong block mb-2 font-medium">Giá Trị 01</span>
+            <h3 class="font-serif text-2xl text-trangNga font-light mb-3">Góc Nhìn Tinh Tế</h3>
+            <p class="text-xs sm:text-sm text-xamNhat font-light leading-relaxed">
+              Không gượng gạo, không tạo dáng rập khuôn, để mọi cảm xúc của cô dâu chú rể, người thân và bạn bè diễn ra tự nhiên và thoải mái nhất.
+            </p>
+          </div>
+          <div class="pt-8 mt-6 border-t border-white/10 text-[10px] uppercase tracking-widest text-vangDong-dam flex items-center">
+            <span>Phương pháp quan sát kín đáo</span>
+            <i data-lucide="check" class="w-3.5 h-3.5 ml-2 text-vangDong"></i>
+          </div>
+        </div>
+
+        <!-- Giá trị 2: Kể chuyện trọn vẹn -->
+        <div class="the-kinh p-8 md:p-10 border border-vangDong/30 hover:border-vangDong transition-all duration-500 group flex flex-col justify-between bg-beMatToi md:-translate-y-2 shadow-[0_10px_30px_rgba(197,168,128,0.1)] cuon-len tre-200">
+          <div>
+            <div class="w-14 h-14 rounded-full bg-vangDong/15 border border-vangDong flex items-center justify-center text-vangDong mb-6 group-hover:scale-110 transition-transform">
+              <i data-lucide="sparkles" class="w-6 h-6"></i>
+            </div>
+            <span class="text-[10px] uppercase tracking-ratRong text-vangDong block mb-2 font-medium">Giá Trị 02</span>
+            <h3 class="font-serif text-2xl text-trangNga font-light mb-3">Kể Chuyện Trọn Vẹn</h3>
+            <p class="text-xs sm:text-sm text-chuSang/85 font-light leading-relaxed">
+              Từ khâu chuẩn bị buổi sớm, giây phút làm lễ gia tiên trang trọng, đến tiệc tối thăng hoa và những điệu nhảy mừng hạnh phúc bùng nổ.
+            </p>
+          </div>
+          <div class="pt-8 mt-6 border-t border-vangDong/20 text-[10px] uppercase tracking-widest text-vangDong flex items-center font-medium">
+            <span>Bắt trọn từng khoảnh khắc vàng</span>
+            <i data-lucide="check" class="w-3.5 h-3.5 ml-2 text-vangDong"></i>
+          </div>
+        </div>
+
+        <!-- Giá trị 3: Chất màu vượt thời gian -->
+        <div class="the-kinh p-8 md:p-10 border border-white/10 hover:border-vangDong/40 transition-all duration-500 group flex flex-col justify-between cuon-len tre-300">
+          <div>
+            <div class="w-14 h-14 rounded-full bg-vangDong/10 border border-vangDong/30 flex items-center justify-center text-vangDong mb-6 group-hover:scale-110 transition-transform">
+              <i data-lucide="film" class="w-6 h-6"></i>
+            </div>
+            <span class="text-[10px] uppercase tracking-ratRong text-vangDong block mb-2 font-medium">Giá Trị 03</span>
+            <h3 class="font-serif text-2xl text-trangNga font-light mb-3">Chất Màu Vượt Thời Gian</h3>
+            <p class="text-xs sm:text-sm text-xamNhat font-light leading-relaxed">
+              Xử lý ánh sáng và màu sắc sang trọng, mang phong vị điện ảnh cổ điển, lưu giữ giá trị cảm xúc bền lâu mà không bao giờ lỗi mốt.
+            </p>
+          </div>
+          <div class="pt-8 mt-6 border-t border-white/10 text-[10px] uppercase tracking-widest text-vangDong-dam flex items-center">
+            <span>Chuẩn màu mỹ thuật lưu trữ</span>
+            <i data-lucide="check" class="w-3.5 h-3.5 ml-2 text-vangDong"></i>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       5. HÀNH TRÌNH NGÀY CƯỚI (Tiến trình sự kiện - 4 giai đoạn)
+       ========================================================================= -->
+  <section id="hanh-trinh" class="py-28 md:py-36 px-6 md:px-12 lg:px-20 bg-nenToi relative overflow-hidden">
+    
+    <!-- Ánh sáng nền chuyển động -->
+    <div class="absolute top-1/3 -left-28 w-[550px] h-[550px] bg-vangDong/10 rounded-full blur-[150px] pointer-events-none anh-sang-dong-1"></div>
+    <div class="absolute bottom-1/4 -right-28 w-[500px] h-[500px] bg-vangDong/10 rounded-full blur-[140px] pointer-events-none anh-sang-dong-2"></div>
+
+    <div class="max-w-6xl mx-auto relative z-10">
+
+      <!-- Tiêu đề phân khúc -->
+      <div class="text-center max-w-3xl mx-auto mb-24 cuon-len">
+        <div class="flex items-center justify-center space-x-3 mb-3">
+          <span class="h-[1px] w-8 bg-vangDong"></span>
+          <span class="text-[11px] uppercase tracking-ratRong text-vangDong font-medium">Tiến Trình Sự Kiện</span>
+          <span class="h-[1px] w-8 bg-vangDong"></span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-light text-trangNga mb-6">
+          Hành Trình <span class="italic text-vangDong">Ngày Trọng Đại</span>
+        </h2>
+        <p class="text-sm md:text-base text-xamNhat font-light leading-relaxed">
+          Từng thời khắc trong ngày cưới đều có một nhịp thở và câu chuyện riêng biệt. Dưới đây là cách Haneul Wedding đồng hành cùng hai bạn suốt cả ngày.
+        </p>
+      </div>
+
+      <!-- Dòng thời gian dọc gồm 4 giai đoạn -->
+      <div class="relative truc-thoi-gian space-y-16 md:space-y-24">
+
+        <!-- Giai đoạn 1: Buổi sớm chuẩn bị -->
+        <div class="relative flex flex-col md:flex-row items-center gap-8 md:gap-14">
+          <!-- Lời diễn giải bên trái -->
+          <div class="w-full md:w-1/2 text-left md:text-right pl-12 md:pl-0 cuon-trai">
+            <span class="text-[10px] uppercase tracking-ratRong text-vangDong font-semibold block mb-1">Giai Đoạn 01</span>
+            <h3 class="font-serif text-2xl sm:text-3xl text-trangNga font-light mb-3">Buổi Sớm Chuẩn Bị</h3>
+            <p class="text-xs sm:text-sm text-xamNhat font-light leading-relaxed">
+              Ánh mắt hồi hộp của chú rể mang theo bó hoa cưới trên chuyến xe sớm, hòa cùng nụ cười rạng ngời của cô dâu trong vòng tay chăm chút, chỉnh từng nếp áo của người thân trước giờ xuất giá.
+            </p>
+          </div>
+
+          <!-- Điểm mốc trung tâm -->
+          <div class="absolute left-6 md:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-nenToi border-2 border-vangDong flex items-center justify-center z-10 shadow-[0_0_15px_rgba(197,168,128,0.5)] cuon-phong-to tre-100">
+            <div class="w-2 h-2 rounded-full bg-vangDong"></div>
+          </div>
+
+          <!-- Ảnh minh họa bên phải -->
+          <div class="w-full md:w-1/2 pl-12 md:pl-0 cuon-phai">
+            <div class="hop-chua-anh aspect-[3441/1218] border border-white/10 shadow-2xl relative group" style="aspect-ratio: 3441 / 1218;">
+              <img src="public/images/Buoi Som Chuan Bi/499551218_2138926226521072_1306211964517195431_n.jpg"
+                alt="Buổi sớm chuẩn bị áo dài và trang điểm cô dâu"
+                class="w-full h-full object-cover group-hover:scale-105 transition-all duration-700" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Giai đoạn 2: Khoảnh Khắc Đón Dâu -->
+        <div class="relative flex flex-col md:flex-row-reverse items-center gap-8 md:gap-14">
+          <!-- Lời diễn giải bên phải -->
+          <div class="w-full md:w-1/2 text-left pl-12 md:pl-0 cuon-phai">
+            <span class="text-[10px] uppercase tracking-ratRong text-vangDong font-semibold block mb-1">Giai Đoạn 02</span>
+            <h3 class="font-serif text-2xl sm:text-3xl text-trangNga font-light mb-3">Khoảnh Khắc Đón Dâu</h3>
+            <p class="text-xs sm:text-sm text-xamNhat font-light leading-relaxed">
+              Cái nắm tay thật chặt đưa nàng về dinh giữa sự chúc phúc của hai bên gia đình, cùng những khoảnh khắc ngọt ngào trao nhau nụ hôn yêu thương trên chuyến xe hoa ngập tràn hạnh phúc.
+            </p>
+          </div>
+
+          <!-- Điểm mốc trung tâm -->
+          <div class="absolute left-6 md:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-nenToi border-2 border-vangDong flex items-center justify-center z-10 shadow-[0_0_15px_rgba(197,168,128,0.5)] cuon-phong-to tre-100">
+            <div class="w-2 h-2 rounded-full bg-vangDong"></div>
+          </div>
+
+          <!-- Ảnh minh họa bên trái -->
+          <div class="w-full md:w-1/2 pl-12 md:pl-0 cuon-trai">
+            <div class="hop-chua-anh aspect-[3441/1218] border border-white/10 shadow-2xl relative group" style="aspect-ratio: 3441 / 1218;">
+              <img src="public/images/Don Dau/499544599_2138926126521082_278818406536434507_n.jpg"
+                alt="Khoảnh khắc đón dâu trang trọng"
+                class="w-full h-full object-cover group-hover:scale-105 transition-all duration-700" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Giai đoạn 3: Khoảnh Khắc Trao Nhẫn -->
+        <div class="relative flex flex-col md:flex-row items-center gap-8 md:gap-14">
+          <!-- Lời diễn giải bên trái -->
+          <div class="w-full md:w-1/2 text-left md:text-right pl-12 md:pl-0 cuon-trai">
+            <span class="text-[10px] uppercase tracking-ratRong text-vangDong font-semibold block mb-1">Giai Đoạn 03</span>
+            <h3 class="font-serif text-2xl sm:text-3xl text-trangNga font-light mb-3">Khoảnh Khắc Trao Nhẫn</h3>
+            <p class="text-xs sm:text-sm text-xamNhat font-light leading-relaxed">
+              Giây phút thiêng liêng khi đôi bàn tay lồng vào nhau chiếc nhẫn đính ước trăm năm, nụ cười rạng rỡ cùng nụ hôn say đắm trên lễ đường trước sự chứng kiến và chúc phúc của muôn người.
+            </p>
+          </div>
+
+          <!-- Điểm mốc trung tâm -->
+          <div class="absolute left-6 md:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-nenToi border-2 border-vangDong flex items-center justify-center z-10 shadow-[0_0_15px_rgba(197,168,128,0.5)] cuon-phong-to tre-100">
+            <div class="w-2 h-2 rounded-full bg-vangDong"></div>
+          </div>
+
+          <!-- Ảnh minh họa bên phải -->
+          <div class="w-full md:w-1/2 pl-12 md:pl-0 cuon-phai">
+            <div class="hop-chua-anh aspect-[3441/1218] border border-white/10 shadow-2xl relative group" style="aspect-ratio: 3441 / 1218;">
+              <img src="public/images/Trao Nhan/499587185_2138924209854607_6947966242412077831_n.jpg"
+                alt="Khoảnh khắc trao nhẫn cưới thiêng liêng"
+                class="w-full h-full object-cover group-hover:scale-105 transition-all duration-700" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Giai đoạn 4: Khoảnh Khắc Về Chung 1 Nhà -->
+        <div class="relative flex flex-col md:flex-row-reverse items-center gap-8 md:gap-14">
+          <!-- Lời diễn giải bên phải -->
+          <div class="w-full md:w-1/2 text-left pl-12 md:pl-0 cuon-phai">
+            <span class="text-[10px] uppercase tracking-ratRong text-vangDong font-semibold block mb-1">Giai Đoạn 04</span>
+            <h3 class="font-serif text-2xl sm:text-3xl text-trangNga font-light mb-3">Khoảnh Khắc Về Chung 1 Nhà</h3>
+            <p class="text-xs sm:text-sm text-xamNhat font-light leading-relaxed">
+              Từng bước chân ân cần chú rể dắt tay cô dâu bước lên cầu thang vào tổ ấm nhỏ, nụ hôn trán dịu dàng và ánh mắt đong đầy yêu thương khép lại ngày trọng đại để bắt đầu một hành trình trọn đời bên nhau.
+            </p>
+          </div>
+
+          <!-- Điểm mốc trung tâm -->
+          <div class="absolute left-6 md:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-nenToi border-2 border-vangDong flex items-center justify-center z-10 shadow-[0_0_15px_rgba(197,168,128,0.5)] cuon-phong-to tre-100">
+            <div class="w-2 h-2 rounded-full bg-vangDong"></div>
+          </div>
+
+          <!-- Ảnh minh họa bên trái -->
+          <div class="w-full md:w-1/2 pl-12 md:pl-0 cuon-trai">
+            <div class="hop-chua-anh aspect-[3441/1218] border border-white/10 shadow-2xl relative group" style="aspect-ratio: 3441 / 1218;">
+              <img src="public/images/Chung 1 Nha/498662946_2138927486520946_3159193288685244069_n.jpg"
+                alt="Khoảnh khắc về chung một nhà hạnh phúc"
+                class="w-full h-full object-cover group-hover:scale-105 transition-all duration-700" />
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       6. CÁC BỘ PHÓNG SỰ TIÊU BIỂU (Bộ sưu tập ảnh)
+       ========================================================================= -->
+  <section id="bo-anh-tieu-bieu" class="py-28 md:py-36 px-6 md:px-12 lg:px-20 bg-thanChi border-t border-b border-white/5 relative overflow-hidden">
+    
+    <!-- Quầng sáng nền chuyển động -->
+    <div class="absolute top-1/4 -right-20 w-[550px] h-[550px] bg-vangDong/10 rounded-full blur-[150px] pointer-events-none anh-sang-dong-3"></div>
+    <div class="absolute bottom-1/4 -left-20 w-[480px] h-[480px] bg-vangDong/5 rounded-full blur-[140px] pointer-events-none anh-sang-dong-1"></div>
+
+    <div class="max-w-7xl mx-auto relative z-10">
+
+      <!-- Tiêu đề phân khúc -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 cuon-len">
+        <div>
+          <div class="flex items-center space-x-3 mb-3">
+            <span class="h-[1px] w-8 bg-vangDong"></span>
+            <span class="text-[11px] uppercase tracking-ratRong text-vangDong font-medium">Bộ Sưu Tập Tiêu Biểu</span>
+          </div>
+          <h2 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-light text-trangNga">
+            Các Bộ Phóng Sự <span class="italic text-vangDong-nhat">Gần Đây</span>
+          </h2>
+        </div>
+        <p class="max-w-md text-sm text-xamNhat font-light leading-relaxed">
+          Mỗi bộ ảnh là một thiên tình sử chân thực. Nhấp vào từng bộ sưu tập để chiêm ngưỡng trọn vẹn những khung hình giàu cảm xúc.
+        </p>
+      </div>
+
+      <!-- Lưới ảnh dạng tạp chí cao cấp -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- Bộ ảnh 1: Minh Đức & Kim Ngân -->
+        <div class="the-kinh group relative cursor-pointer overflow-hidden border border-white/10 hover:border-vangDong/40 transition-all duration-500 cuon-len tre-100"
+             onclick="moHopXemAnh(0)">
+          <div class="aspect-[3/4] hop-chua-anh relative">
+            <img src="public/images/bo-suu-tap-1/Anh Bia.jpg"
+              alt="Bộ sưu tập 01 - Phóng sự cưới Minh Đức và Kim Ngân"
+              class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-nenToi via-nenToi/30 to-transparent opacity-85 group-hover:opacity-90 transition-opacity"></div>
+            
+            <div class="absolute top-4 left-4">
+              <span class="px-2.5 py-1 bg-nenToi/85 text-[9px] uppercase tracking-widest text-vangDong border border-vangDong/30">
+                Trọn Vẹn Ăn Hỏi · 40 Khung Hình
+              </span>
+            </div>
+
+            <div class="absolute bottom-0 left-0 right-0 p-6 md:p-8">
+              <span class="text-[10px] uppercase tracking-ratRong text-vangDong-nhat block mb-1">Bộ Sưu Tập 01 · Thanh Liêm, Ninh Bình</span>
+              <h3 class="font-serif text-2xl text-trangNga font-light mb-2">Minh Đức &amp; Kim Ngân</h3>
+              <p class="text-xs text-xamNhat line-clamp-2 font-light mb-4">
+                Bộ phóng sự gồm 40 khoảnh khắc chân thực, ghi lại trọn vẹn nụ cười rạng rỡ và những giọt nước mắt hạnh phúc thiêng liêng.
+              </p>
+              <div class="flex items-center text-[10px] uppercase tracking-widest text-vangDong font-medium group-hover:translate-x-1 transition-transform">
+                <span>Xem Trọn Bộ 40 Ảnh</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5 ml-2"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bộ ảnh 2: Khắc Nam & Phương Thảo -->
+        <div class="the-kinh group relative cursor-pointer overflow-hidden border border-white/10 hover:border-vangDong/40 transition-all duration-500 cuon-len tre-200"
+             onclick="moHopXemAnh(1)">
+          <div class="aspect-[3/4] hop-chua-anh relative">
+            <img src="public/images/bo-suu-tap-2/Anh Bia.jpg"
+              alt="Bộ sưu tập 02 - Phóng sự cưới Khắc Nam và Phương Thảo"
+              class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-nenToi via-nenToi/30 to-transparent opacity-85 group-hover:opacity-90 transition-opacity"></div>
+            
+            <div class="absolute top-4 left-4">
+              <span class="px-2.5 py-1 bg-nenToi/85 text-[9px] uppercase tracking-widest text-vangDong border border-vangDong/30">
+                Trọn Vẹn Ăn Hỏi · 17 Khung Hình
+              </span>
+            </div>
+
+            <div class="absolute bottom-0 left-0 right-0 p-6 md:p-8">
+              <span class="text-[10px] uppercase tracking-ratRong text-vangDong-nhat block mb-1">Bộ Sưu Tập 02 · Hòa Mạc, Hà Nam</span>
+              <h3 class="font-serif text-2xl text-trangNga font-light mb-2">Khắc Nam &amp; Phương Thảo</h3>
+              <p class="text-xs text-xamNhat line-clamp-2 font-light mb-4">
+                Trọn vẹn những cảm xúc chân thật, từ lễ ăn hỏi trang trọng đến khoảnh khắc ngập tràn niềm vui cùng người thân và bè bạn tại Hòa Mạc, Hà Nam.
+              </p>
+              <div class="flex items-center text-[10px] uppercase tracking-widest text-vangDong font-medium group-hover:translate-x-1 transition-transform">
+                <span>Xem Trọn Bộ 17 Ảnh</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5 ml-2"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bộ ảnh 3: Lê Hải & Minh Anh -->
+        <div class="the-kinh group relative cursor-pointer overflow-hidden border border-white/10 hover:border-vangDong/40 transition-all duration-500 cuon-len tre-300"
+             onclick="moHopXemAnh(2)">
+          <div class="aspect-[3/4] hop-chua-anh relative">
+            <img src="public/images/bo-suu-tap-3/1 (1).JPG"
+              alt="Bộ sưu tập 03 - Phóng sự cưới Lê Hải và Minh Anh"
+              class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-nenToi via-nenToi/30 to-transparent opacity-85 group-hover:opacity-90 transition-opacity"></div>
+            
+            <div class="absolute top-4 left-4">
+              <span class="px-2.5 py-1 bg-nenToi/85 text-[9px] uppercase tracking-widest text-vangDong border border-vangDong/30">
+                Trọn Ngày Cưới · 80 Khung Hình
+              </span>
+            </div>
+
+            <div class="absolute bottom-0 left-0 right-0 p-6 md:p-8">
+              <span class="text-[10px] uppercase tracking-ratRong text-vangDong-nhat block mb-1">Bộ Sưu Tập 03 · Ứng Hòa, Hà Nội</span>
+              <h3 class="font-serif text-2xl text-trangNga font-light mb-2">Lê Hải &amp; Minh Anh</h3>
+              <p class="text-xs text-xamNhat line-clamp-2 font-light mb-4">
+                Từng khoảnh khắc thăng hoa và đong đầy xúc cảm trong ngày vui của Lê Hải &amp; Minh Anh tại Ứng Hòa, Hà Nội được lưu giữ trọn vẹn và tự nhiên nhất.
+              </p>
+              <div class="flex items-center text-[10px] uppercase tracking-widest text-vangDong font-medium group-hover:translate-x-1 transition-transform">
+                <span>Xem Trọn Bộ 80 Ảnh</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5 ml-2"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       7. BẢNG GÓI DỊCH VỤ & BÁO GIÁ PHÓNG SỰ CƯỚI
+       ========================================================================= -->
+  <section id="bang-gia" class="py-28 md:py-36 px-6 md:px-12 lg:px-20 bg-nenToi relative overflow-hidden">
+    
+    <!-- Ánh sáng trang trí chuyển động -->
+    <div class="absolute top-1/4 -right-20 w-[550px] h-[550px] bg-vangDong/10 rounded-full blur-[150px] pointer-events-none anh-sang-dong-2"></div>
+    <div class="absolute bottom-10 -left-20 w-[600px] h-[600px] bg-vangDong/10 rounded-full blur-[160px] pointer-events-none anh-sang-dong-1"></div>
+
+    <div class="max-w-7xl mx-auto relative z-10">
+
+      <!-- Tiêu đề phân khúc -->
+      <div class="text-center max-w-3xl mx-auto mb-20 cuon-len">
+        <div class="flex items-center justify-center space-x-3 mb-3">
+          <span class="h-[1px] w-8 bg-vangDong"></span>
+          <span class="text-[11px] uppercase tracking-ratRong text-vangDong font-medium">Chi Phí Đầu Tư Hợp Lý</span>
+          <span class="h-[1px] w-8 bg-vangDong"></span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-light text-trangNga mb-6">
+          Bảng Gói Dịch Vụ &amp; <span class="italic text-vangDong">Báo Giá</span>
+        </h2>
+        <p class="text-sm md:text-base text-xamNhat font-light leading-relaxed">
+          Các gói chụp phóng sự cưới được thiết kế chỉn chu, minh bạch, cam kết không phát sinh phụ phí và bàn giao đúng hẹn.
+        </p>
+      </div>
+
+      <!-- 3 thẻ dịch vụ rõ ràng -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+
+        <!-- Thẻ 1: Gói Cưới & Hỏi (Truyền Thống) -->
+        <div class="the-kinh p-8 md:p-10 flex flex-col justify-between transition-all duration-300 relative group border border-white/10 hover:border-vangDong/40 cuon-len tre-100">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-[10px] uppercase tracking-ratRong text-vangDong-dam font-medium">Truyền Thống</span>
+              <span class="text-xs text-xamNhat tracking-widest">Trọn Vẹn Buổi Lễ</span>
+            </div>
+            <h3 class="font-serif text-2xl md:text-3xl text-trangNga font-light mb-2">Cưới &amp; Hỏi (Truyền Thống)</h3>
+            <p class="text-xs text-xamNhat font-light mb-6">
+              Trọn Vẹn Buổi Lễ Cưới &amp; Hỏi truyền thống ghi lại trọn vẹn những nghi thức thiêng liêng và kỷ niệm quý giá của hai bên gia đình.
+            </p>
+
+            <div class="mb-8 pb-6 border-b border-white/10">
+              <span class="text-xs text-xamNhat uppercase tracking-widest block mb-1">Mức đầu tư</span>
+              <div class="flex items-baseline space-x-2">
+                <span class="font-serif text-4xl text-trangNga font-light">3.700.000₫</span>
+                <span class="text-xs text-vangDong-dam">/ 2 Ngày Cưới &amp; Hỏi</span>
+              </div>
+            </div>
+
+            <!-- Các quyền lợi -->
+            <ul class="space-y-4 text-xs text-chuSang/85 font-light mb-8">
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-4 h-4 text-vangDong shrink-0 mt-0.5"></i>
+                <span><strong>01 Nhiếp ảnh gia chính</strong> giàu kinh nghiệm chuyên chụp lễ Cưới &amp; Hỏi.</span>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-4 h-4 text-vangDong shrink-0 mt-0.5"></i>
+                <span>Bắt trọn nghi lễ truyền thống và cảm xúc tự nhiên của hai bên gia đình.</span>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-4 h-4 text-vangDong shrink-0 mt-0.5"></i>
+                <span>Không giới hạn số lượng ảnh chụp trong suốt buổi lễ.</span>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-4 h-4 text-vangDong shrink-0 mt-0.5"></i>
+                <span>Chỉnh sửa và xử lý màu toàn bộ ảnh chụp theo chuẩn màu Haneul.</span>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-4 h-4 text-vangDong shrink-0 mt-0.5"></i>
+                <span>Bàn giao qua <strong>kho lưu trữ ảnh trực tuyến riêng tư</strong> bảo mật cao.</span>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-4 h-4 text-vangDong shrink-0 mt-0.5"></i>
+                <span><strong>In tặng 40 file ảnh</strong> khách tùy chọn kèm <strong>1 cuốn album</strong> đựng ảnh.</span>
+              </li>
+            </ul>
+          </div>
+
+          <button onclick="chonGoiDichVu('Gói Cưới &amp; Hỏi (Truyền Thống) - 3.700.000₫')"
+            class="w-full py-3.5 text-center text-xs uppercase tracking-widest text-trangNga border border-white/20 hover:border-vangDong hover:text-vangDong transition-all duration-300">
+            Chọn Gói Này
+          </button>
+        </div>
+
+        <!-- Thẻ 2: Gói Phóng Sự Cưới & Hỏi (Được chọn nhiều nhất) -->
+        <div class="the-kinh p-8 md:p-10 flex flex-col justify-between transition-all duration-300 relative border-vangDong/45 bg-beMatToi shadow-[0_0_35px_rgba(197,168,128,0.18)] md:-translate-y-4 cuon-len tre-200">
+          <!-- Huy hiệu nổi bật -->
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-vangDong text-nenToi px-4 py-1 text-[10px] uppercase tracking-ratRong font-semibold shadow-lg">
+            Gói Được Chọn Nhiều Nhất
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-4 mt-2">
+              <span class="text-xs text-vangDong tracking-widest">Phóng sự Cưới Hỏi</span>
+              <span class="text-xs text-vangDong tracking-widest">Trọn Vẹn Cảm Xúc 2 Ngày</span>
+            </div>
+            <h3 class="font-serif text-2xl md:text-3xl text-trangNga font-light mb-2">Phóng Sự Cưới &amp; Hỏi</h3>
+            <p class="text-xs text-xamNhat font-light mb-6">
+              Bắt trọn từng khoảnh khắc tự nhiên từ khâu chuẩn bị đến khi hoàn tất buổi lễ
+            </p>
+
+            <div class="mb-8 pb-6 border-b border-vangDong/20">
+              <span class="text-xs text-xamNhat uppercase tracking-widest block mb-1">Mức đầu tư</span>
+              <div class="flex items-baseline space-x-2">
+                <span class="font-serif text-4xl text-vangDong font-light">7.000.000₫</span>
+                <span class="text-xs text-vangDong-nhat">/ 2 ngày Cưới &amp; Hỏi</span>
+              </div>
+            </div>
+
+            <!-- Các quyền lợi -->
+            <ul class="space-y-4 text-xs text-chuSang/95 font-light mb-8">
+              <li class="flex items-start space-x-3">
+                <i data-lucide="sparkles" class="w-4 h-4 text-vangDong shrink-0 mt-0.5"></i>
+                <span class="font-medium text-trangNga"><strong>02 Nhiếp ảnh gia chuyên chụp phóng sự</strong>, bắt trọn góc máy nghệ thuật và khoảnh khắc chân thực.</span>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-4 h-4 text-vangDong shrink-0 mt-0.5"></i>
+                <span>Theo sát tiến trình chuẩn bị và nghi lễ chính của cô dâu chú rể xuyên suốt 2 ngày.</span>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-4 h-4 text-vangDong shrink-0 mt-0.5"></i>
+                <span>Không giới hạn số lượng ảnh chụp trong toàn bộ các buổi lễ.</span>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-4 h-4 text-vangDong shrink-0 mt-0.5"></i>
+                <span>Xử lý màu sắc phóng sự độc bản cho toàn bộ ảnh theo chuẩn màu Haneul.</span>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-4 h-4 text-vangDong shrink-0 mt-0.5"></i>
+                <span>Bàn giao toàn bộ tệp ảnh gốc đã cân chỉnh sáng và màu sắc cơ bản.</span>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-4 h-4 text-vangDong shrink-0 mt-0.5"></i>
+                <span><strong>Tặng 40 ảnh in ép lụa cao cấp + ép plastic</strong> (khách tự chọn) kèm <strong>01 Cuốn album Đựng Ảnh</strong> (Hoặc quy đổi in 1 tấm 40x60 chất liệu 4k siêu trong).</span>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-4 h-4 text-vangDong shrink-0 mt-0.5"></i>
+                <span>Bàn giao qua <strong>kho lưu trữ trực tuyến riêng tư</strong>, bảo mật cao.</span>
+              </li>
+            </ul>
+          </div>
+
+          <button onclick="chonGoiDichVu('Gói Phóng Sự Cưới &amp; Hỏi (7.000.000₫)')"
+            class="w-full py-4 text-center text-xs uppercase tracking-widest text-nenToi bg-vangDong hover:bg-vangDong-nhat font-medium transition-all duration-300 shadow-[0_4px_20px_rgba(197,168,128,0.25)]">
+            Chọn Gói Này
+          </button>
+        </div>
+
+        <!-- Thẻ 3: Gói Dấu Ấn Signature (Ảnh & Phim Phóng Sự) -->
+        <div class="the-kinh p-8 md:p-10 flex flex-col justify-between transition-all duration-300 relative group border border-white/10 hover:border-vangDong/40 cuon-len tre-300">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-[10px] uppercase tracking-ratRong text-vangDong-dam font-medium">Trải Nghiệm Toàn Diện</span>
+              <span class="text-xs text-xamNhat tracking-widest">Ảnh &amp; Phim</span>
+            </div>
+            <h3 class="font-serif text-2xl md:text-3xl text-trangNga font-light mb-2">Gói Dấu Ấn Signature (Ảnh &amp; Phim Phóng Sự)</h3>
+            <p class="text-xs text-xamNhat font-light mb-6">
+              Lưu giữ trọn vẹn từng thước phim điện ảnh và khoảnh khắc tự nhiên ngày trọng đại.
+            </p>
+
+            <div class="mb-8 pb-6 border-b border-white/10">
+              <span class="text-xs text-xamNhat uppercase tracking-widest block mb-1">Mức đầu tư</span>
+              <div class="flex items-baseline space-x-2">
+                <span class="font-serif text-4xl text-trangNga font-light">30.000.000₫</span>
+                <span class="text-xs text-vangDong-dam">/ Trọn gói 2 ngày Cưới &amp; Hỏi</span>
+              </div>
+            </div>
+
+            <!-- Các quyền lợi -->
+            <ul class="space-y-4 text-xs text-chuSang/85 font-light mb-8">
+              <li class="flex items-start space-x-3">
+                <i data-lucide="sparkles" class="w-4 h-4 text-vangDong shrink-0 mt-0.5"></i>
+                <span><strong>Đội ngũ 02 nhân sự chuyên môn:</strong> 01 Nhiếp ảnh gia phóng sự + 01 Quay phim phóng sự (Videographer) chuyên nghiệp.</span>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-4 h-4 text-vangDong shrink-0 mt-0.5"></i>
+                <span>Trang thiết bị chuẩn 4K, hỗ trợ gimbal chống rung và thu âm hiện trường rõ nét.</span>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="film" class="w-4 h-4 text-vangDong shrink-0 mt-0.5"></i>
+                <span><strong>01 Video Highlight phóng sự (3 - 5 phút)</strong> chuẩn màu điện ảnh + Video toàn cảnh nghi lễ.</span>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-4 h-4 text-vangDong shrink-0 mt-0.5"></i>
+                <span>Không giới hạn số lượng ảnh chụp; chỉnh màu phóng sự độc bản toàn bộ file theo chất màu Haneul.</span>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-4 h-4 text-vangDong shrink-0 mt-0.5"></i>
+                <span>Gửi ảnh xem trước (Preview) đã cân chỉnh màu cơ bản.</span>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-4 h-4 text-vangDong shrink-0 mt-0.5"></i>
+                <span><strong>TẶNG: 40 file ảnh in ép lụa cao cấp ép plastic</strong> (khách Tùy Chọn) + <strong>1 album đựng ảnh</strong> Hoặc quy đổi <strong>1 ảnh 60x90 8k siêu trong</strong>.</span>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-4 h-4 text-vangDong shrink-0 mt-0.5"></i>
+                <span>Bàn giao trọn bộ file gốc và file hoàn thiện qua <strong>kho lưu trữ bảo mật cao</strong>.</span>
+              </li>
+            </ul>
+          </div>
+
+          <button onclick="chonGoiDichVu('Gói Dấu Ấn Signature (Ảnh &amp; Phim) - 30.000.000₫')"
+            class="w-full py-3.5 text-center text-xs uppercase tracking-widest text-trangNga border border-white/20 hover:border-vangDong hover:text-vangDong transition-all duration-300">
+            Chọn Gói Này
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       8. CẢM NHẬN CỦA CÁC CẶP ĐÔI
+       ========================================================================= -->
+  <section id="cam-nhan" class="py-28 md:py-36 bg-thanChi border-t border-b border-white/5 relative overflow-hidden">
+    
+    <!-- Quầng sáng nền chuyển động -->
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[650px] bg-vangDong/10 rounded-full blur-[160px] pointer-events-none anh-sang-dong-3"></div>
+
+    <div class="max-w-6xl mx-auto px-6 md:px-12 relative z-10">
+
+      <div class="text-center mb-16 cuon-len">
+        <div class="flex items-center justify-center space-x-3 mb-3">
+          <span class="h-[1px] w-8 bg-vangDong"></span>
+          <span class="text-[11px] uppercase tracking-ratRong text-vangDong font-medium">Lời Nhắn Gửi Chân Thành</span>
+          <span class="h-[1px] w-8 bg-vangDong"></span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-5xl font-light text-trangNga">
+          Cảm Nhận Của <span class="italic text-vangDong">Các Cặp Đôi</span>
+        </h2>
+      </div>
+
+      <!-- Trình duyệt lời nhận xét -->
+      <div class="relative cuon-phong-to tre-200">
+        <div id="khung-chua-cam-nhan" class="overflow-hidden min-h-[300px]">
+
+          <!-- Đánh giá 1 -->
+          <div class="trang-cam-nhan transition-opacity duration-700 block">
+            <div class="max-w-3xl mx-auto text-center">
+              <span class="font-serif text-7xl text-vangDong/30 block mb-2 leading-none">“</span>
+              <p class="font-serif text-xl sm:text-2xl md:text-3xl text-trangNga font-light italic leading-relaxed mb-8 -mt-6">
+                Khi xem lại cuốn sách ảnh phóng sự cưới từ Haneul, mình đã bật khóc vì thấy bức ảnh bố nhìn mình lúc chuẩn bị bước vào khán phòng. Lúc đó mình bận rộn không hề biết bố đã nhìn con gái xúc động đến vậy. Cảm ơn Haneul vì đã giữ lại ký ức vô giá này!
+              </p>
+              <div class="flex flex-col items-center">
+                <h4 class="font-serif text-lg text-trangNga">Minh Đức &amp; Kim Ngân</h4>
+                <p class="text-[10px] uppercase tracking-ratRong text-vangDong">Thanh Liêm, Ninh Bình · Năm 2024</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Đánh giá 2 -->
+          <div class="trang-cam-nhan transition-opacity duration-700 hidden">
+            <div class="max-w-3xl mx-auto text-center">
+              <span class="font-serif text-7xl text-vangDong/30 block mb-2 leading-none">“</span>
+              <p class="font-serif text-xl sm:text-2xl md:text-3xl text-trangNga font-light italic leading-relaxed mb-8 -mt-6">
+                Đội ngũ Haneul chụp vô cùng kín đáo, không hề bảo hai đứa phải cười gượng hay nhìn chằm chằm vào ống kính. Suốt cả ngày cưới tụi mình được sống trọn vẹn với niềm vui bên gia đình. Đến khi nhận ảnh thì từng khung hình đều xúc động và chân thực!
+              </p>
+              <div class="flex flex-col items-center">
+                <h4 class="font-serif text-lg text-trangNga">Phương Thảo &amp; Khắc Nam</h4>
+                <p class="text-[10px] uppercase tracking-ratRong text-vangDong">Hòa Mạc, Hà Nam · Năm 2024</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Đánh giá 3 -->
+          <div class="trang-cam-nhan transition-opacity duration-700 hidden">
+            <div class="max-w-3xl mx-auto text-center">
+              <span class="font-serif text-7xl text-vangDong/30 block mb-2 leading-none">“</span>
+              <p class="font-serif text-xl sm:text-2xl md:text-3xl text-trangNga font-light italic leading-relaxed mb-8 -mt-6">
+                Chất màu của Haneul có chiều sâu điện ảnh rất riêng, sang trọng và không bị đại trà. Từng khoảnh khắc làm lễ và tiệc mừng tại Ứng Hòa đều được ghi lại trọn vẹn và xúc động. Rất hài lòng và biết ơn đội ngũ Haneul Wedding!
+              </p>
+              <div class="flex flex-col items-center">
+                <h4 class="font-serif text-lg text-trangNga">Minh Anh &amp; Lê Hải</h4>
+                <p class="text-[10px] uppercase tracking-ratRong text-vangDong">Ứng Hòa, Hà Nội · Năm 2024</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Các nút chuyển lời nhận xét -->
+        <div class="flex items-center justify-center space-x-6 mt-10">
+          <button id="nut-nhan-xet-truoc" aria-label="Xem nhận xét trước đó"
+            class="w-10 h-10 rounded-full border border-white/20 text-xamNhat hover:text-vangDong hover:border-vangDong flex items-center justify-center transition-colors">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          </button>
+
+          <div class="flex items-center space-x-2" id="cham-chuyen-nhan-xet">
+            <button class="nut-cham w-2.5 h-2.5 rounded-full bg-vangDong transition-all" data-vi-tri="0"></button>
+            <button class="nut-cham w-2.5 h-2.5 rounded-full bg-white/20 transition-all" data-vi-tri="1"></button>
+            <button class="nut-cham w-2.5 h-2.5 rounded-full bg-white/20 transition-all" data-vi-tri="2"></button>
+          </div>
+
+          <button id="nut-nhan-xet-tiep" aria-label="Xem nhận xét kế tiếp"
+            class="w-10 h-10 rounded-full border border-white/20 text-xamNhat hover:text-vangDong hover:border-vangDong flex items-center justify-center transition-colors">
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       9. BIỂU MẪU ĐĂNG KÝ & GIỮ LỊCH (Liên hệ)
+       ========================================================================= -->
+  <section id="lien-he" class="py-28 md:py-36 px-6 md:px-12 lg:px-20 bg-nenToi relative overflow-hidden">
+    
+    <!-- Ánh sáng nền chuyển động -->
+    <div class="absolute top-1/3 left-1/2 -translate-x-1/2 w-[750px] h-[750px] bg-vangDong/10 rounded-full blur-[170px] pointer-events-none anh-sang-dong-1"></div>
+
+    <div class="max-w-4xl mx-auto relative z-10">
+
+      <!-- Tiêu đề phân khúc -->
+      <div class="text-center mb-16 cuon-len">
+        <div class="flex items-center justify-center space-x-3 mb-3">
+          <span class="h-[1px] w-8 bg-vangDong"></span>
+          <span class="text-[11px] uppercase tracking-ratRong text-vangDong font-medium">Tư Vấn Trực Tiếp</span>
+          <span class="h-[1px] w-8 bg-vangDong"></span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-light text-trangNga mb-4">
+          Kiểm Tra Lịch Trống &amp; <span class="italic text-vangDong">Giữ Chỗ</span>
+        </h2>
+        <p class="text-sm md:text-base text-xamNhat font-light max-w-xl mx-auto leading-relaxed">
+          Mỗi ngày tiệc Haneul chỉ nhận tối đa 02 đám cưới để đảm bảo trọn vẹn chất lượng. Hai bạn hãy gửi thông tin để chúng tôi kiểm tra lịch trống và phản hồi nhanh chóng nhé.
+        </p>
+      </div>
+
+      <!-- Biểu mẫu đăng ký -->
+      <form id="bieu-mau-tu-van" class="the-kinh p-8 md:p-14 border border-vangDong/30 shadow-2xl relative cuon-len tre-200">
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 mb-6">
+
+          <!-- Họ và tên cô dâu chú rể -->
+          <div>
+            <label for="ho-ten"
+              class="block text-[11px] uppercase tracking-widest text-vangDong mb-2 font-medium">
+              Họ và tên cô dâu chú rể <span class="text-vangDong-nhat">*</span>
+            </label>
+            <input type="text" id="ho-ten" required placeholder="ví dụ: Minh Đức & Kim Ngân"
+              class="w-full bg-nenToi/80 border border-white/15 focus:border-vangDong text-trangNga px-4 py-3.5 text-sm outline-none transition-colors duration-300 placeholder:text-xamMo" />
+          </div>
+
+          <!-- Địa chỉ thư điện tử -->
+          <div>
+            <label for="thu-dien-tu"
+              class="block text-[11px] uppercase tracking-widest text-vangDong mb-2 font-medium">
+              Địa chỉ thư điện tử <span class="text-vangDong-nhat">*</span>
+            </label>
+            <input type="email" id="thu-dien-tu" required placeholder="vidu@gmail.com"
+              class="w-full bg-nenToi/80 border border-white/15 focus:border-vangDong text-trangNga px-4 py-3.5 text-sm outline-none transition-colors duration-300 placeholder:text-xamMo" />
+          </div>
+
+          <!-- Số điện thoại / Zalo -->
+          <div>
+            <label for="so-dien-thoai"
+              class="block text-[11px] uppercase tracking-widest text-vangDong mb-2 font-medium">
+              Số điện thoại / Zalo <span class="text-vangDong-nhat">*</span>
+            </label>
+            <input type="tel" id="so-dien-thoai" required placeholder="0908 192 ..."
+              class="w-full bg-nenToi/80 border border-white/15 focus:border-vangDong text-trangNga px-4 py-3.5 text-sm outline-none transition-colors duration-300 placeholder:text-xamMo" />
+          </div>
+
+          <!-- Ngày diễn ra đám cưới -->
+          <div>
+            <label for="ngay-cuoi"
+              class="block text-[11px] uppercase tracking-widest text-vangDong mb-2 font-medium">
+              Ngày diễn ra đám cưới <span class="text-vangDong-nhat">*</span>
+            </label>
+            <input type="date" id="ngay-cuoi" required
+              class="w-full bg-nenToi/80 border border-white/15 focus:border-vangDong text-trangNga px-4 py-3 text-sm outline-none transition-colors duration-300" />
+          </div>
+
+          <!-- Địa điểm tổ chức -->
+          <div>
+            <label for="dia-diem"
+              class="block text-[11px] uppercase tracking-widest text-vangDong mb-2 font-medium">
+              Địa điểm tổ chức (nhà riêng / nhà hàng)
+            </label>
+            <input type="text" id="dia-diem" placeholder="ví dụ: Nhà riêng & Thanh Liêm, Ninh Bình..."
+              class="w-full bg-nenToi/80 border border-white/15 focus:border-vangDong text-trangNga px-4 py-3.5 text-sm outline-none transition-colors duration-300 placeholder:text-xamMo" />
+          </div>
+
+          <!-- Quy mô khách mời ước tính -->
+          <div>
+            <label for="so-luong-khach"
+              class="block text-[11px] uppercase tracking-widest text-vangDong mb-2 font-medium">
+              Quy mô khách mời ước tính
+            </label>
+            <select id="so-luong-khach"
+              class="w-full bg-nenToi/90 border border-white/15 focus:border-vangDong text-trangNga px-4 py-3.5 text-sm outline-none transition-colors duration-300">
+              <option value="duoi-150">Dưới 150 khách (Tiệc thân mật gia đình)</option>
+              <option value="150-350" selected>150 - 350 khách (Quy mô vừa phải)</option>
+              <option value="350-600">350 - 600 khách (Quy mô lớn tiêu chuẩn)</option>
+              <option value="tren-600">Trên 600 khách (Đại tiệc quy mô lớn)</option>
+            </select>
+          </div>
+
+        </div>
+
+        <!-- Gói dịch vụ quan tâm -->
+        <div class="mb-6">
+          <label for="goi-quan-tam"
+            class="block text-[11px] uppercase tracking-widest text-vangDong mb-2 font-medium">
+            Gói dịch vụ quan tâm
+          </label>
+          <select id="goi-quan-tam"
+            class="w-full bg-nenToi/90 border border-white/15 focus:border-vangDong text-trangNga px-4 py-3.5 text-sm outline-none transition-colors duration-300">
+            <option value="Gói Phóng Sự Cưới &amp; Hỏi (7.000.000₫)" selected>
+              Gói Phóng Sự Cưới &amp; Hỏi (7.000.000₫ - 2 thợ phóng sự - Được chọn nhiều nhất)
+            </option>
+            <option value="Gói Cưới &amp; Hỏi (Truyền Thống) - 3.700.000₫">
+              Gói Cưới &amp; Hỏi (Truyền Thống) - 3.700.000₫ / 2 Ngày Cưới &amp; Hỏi
+            </option>
+            <option value="Gói Dấu Ấn Signature (Ảnh &amp; Phim) - 30.000.000₫">
+              Gói Dấu Ấn Signature (Ảnh &amp; Phim Phóng Sự - 30.000.000₫ / Trọn gói 2 ngày)
+            </option>
+            <option value="Gói Chụp Tiệc Ngoại Tỉnh">
+              Gói Chụp Tiệc Ngoại Tỉnh hoặc Thiết Kế Riêng
+            </option>
+          </select>
+        </div>
+
+        <!-- Lời nhắn gửi -->
+        <div class="mb-8">
+          <label for="loi-nhan"
+            class="block text-[11px] uppercase tracking-widest text-vangDong mb-2 font-medium">
+            Lời nhắn gửi hoặc mong muốn riêng
+          </label>
+          <textarea id="loi-nhan" rows="3"
+            placeholder="Hai bạn có nghi lễ đặc biệt nào không (lời thề riêng, văn nghệ bất ngờ, quẩy mừng sau tiệc)? Hãy chia sẻ cùng chúng tôi nhé..."
+            class="w-full bg-nenToi/80 border border-white/15 focus:border-vangDong text-trangNga px-4 py-3.5 text-sm outline-none transition-colors duration-300 placeholder:text-xamMo resize-none"></textarea>
+        </div>
+
+        <!-- Nút gửi yêu cầu -->
+        <div class="text-center">
+          <button type="submit" id="nut-gui-bieu-mau"
+            class="w-full sm:w-auto px-12 py-4 bg-vangDong hover:bg-vangDong-nhat text-nenToi font-semibold text-xs uppercase tracking-ratRong transition-all duration-300 shadow-[0_4px_25px_rgba(197,168,128,0.25)] flex items-center justify-center mx-auto">
+            <span id="chu-nut-gui">Gửi Yêu Cầu Tư Vấn</span>
+            <i id="vong-xoay-tai" data-lucide="loader-2" class="w-4 h-4 ml-2 animate-spin hidden"></i>
+          </button>
+          <p class="text-[10px] text-xamNhat/60 tracking-widest mt-4 uppercase">
+            Haneul Wedding phản hồi trực tiếp trong vòng 12 giờ · Bảo mật thông tin tuyệt đối
+          </p>
+        </div>
+
+      </form>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       10. CHÂN TRANG (Đáy trang)
+       ========================================================================= -->
+  <footer class="bg-thanChi border-t border-white/10 pt-20 pb-12 px-6 md:px-12 lg:px-20 text-xamNhat text-xs">
+    <div class="max-w-7xl mx-auto">
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
+
+        <!-- Giới thiệu studio -->
+        <div class="lg:col-span-2">
+          <span class="font-serif text-3xl text-trangNga tracking-[0.2em] block mb-1">HANEUL WEDDING</span>
+          <span class="text-[9px] uppercase tracking-ratRong text-vangDong font-sans font-light block mb-6">
+            Dịch Vụ Phóng Sự Cưới Nghệ Thuật
+          </span>
+          <p class="text-xs text-chuSang/75 font-light leading-relaxed max-w-sm mb-6">
+            Haneul Wedding chuyên sâu về thể loại phóng sự cưới ngày tiệc. Tôn vinh vẻ đẹp tự nhiên, tiếng cười sảng khoái và từng giọt nước mắt hạnh phúc vẹn nguyên theo năm tháng.
+          </p>
+          <div class="flex items-center space-x-4 text-chuSang">
+            <a href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Trang mạng xã hội Facebook"
+              class="w-9 h-9 rounded-full kinh-mo-toi flex items-center justify-center hover:text-vangDong hover:border-vangDong transition-colors">
+              <i data-lucide="facebook" class="w-4 h-4"></i>
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Trang hình ảnh Instagram"
+              class="w-9 h-9 rounded-full kinh-mo-toi flex items-center justify-center hover:text-vangDong hover:border-vangDong transition-colors">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+            </a>
+            <a href="mailto:lienhe@haneulwedding.vn" aria-label="Thư điện tử"
+              class="w-9 h-9 rounded-full kinh-mo-toi flex items-center justify-center hover:text-vangDong hover:border-vangDong transition-colors">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Địa chỉ văn phòng -->
+        <div>
+          <h4 class="text-[11px] uppercase tracking-ratRong text-trangNga font-medium mb-4">Địa Chỉ Văn Phòng</h4>
+          <ul class="space-y-3 text-chuSang/75 font-light">
+            <li>
+              <span class="text-vangDong block text-[10px] tracking-widest uppercase">Cơ sở TP. Hồ Chí Minh</span>
+              <span>124 Đường Pasteur, Phường Bến Nghé, Quận 1</span>
+            </li>
+            <li>
+              <span class="text-vangDong block text-[10px] tracking-widest uppercase">Cơ sở Hà Nội</span>
+              <span>28 Đường Phan Chu Trinh, Quận Hoàn Kiếm</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Giờ tiếp đón & Đường dây nóng -->
+        <div>
+          <h4 class="text-[11px] uppercase tracking-ratRong text-trangNga font-medium mb-4">Giờ Tiếp Đón &amp; Hỗ Trợ</h4>
+          <ul class="space-y-2 text-chuSang/75 font-light">
+            <li>Tiếp đón quý khách theo lịch hẹn trước</li>
+            <li>Thứ Hai đến Chủ Nhật: 09:00 - 20:30</li>
+            <li class="pt-2">
+              <span class="text-vangDong block text-[10px] tracking-widest uppercase">Đường dây nóng / Zalo</span>
+              <span class="font-serif text-base text-trangNga">0908 192 888</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Xem trước hình ảnh mạng xã hội -->
+        <div>
+          <h4 class="text-[11px] uppercase tracking-ratRong text-trangNga font-medium mb-4">Hình Ảnh Mới Nhất</h4>
+          <div class="grid grid-cols-3 gap-2">
+            <div class="aspect-square bg-beMatToi overflow-hidden group">
+              <img src="public/images/bo-suu-tap-1/DSC_8685.jpg"
+                alt="Hình ảnh phóng sự cưới 1" class="w-full h-full object-cover group-hover:scale-110 transition-transform" />
+            </div>
+            <div class="aspect-square bg-beMatToi overflow-hidden group">
+              <img src="public/images/bo-suu-tap-1/DSC_8703.jpg"
+                alt="Hình ảnh phóng sự cưới 2" class="w-full h-full object-cover group-hover:scale-110 transition-transform" />
+            </div>
+            <div class="aspect-square bg-beMatToi overflow-hidden group">
+              <img src="public/images/bo-suu-tap-1/DSC_8710.jpg"
+                alt="Hình ảnh phóng sự cưới 3" class="w-full h-full object-cover group-hover:scale-110 transition-transform" />
+            </div>
+            <div class="aspect-square bg-beMatToi overflow-hidden group">
+              <img src="public/images/bo-suu-tap-1/DSC_8729.jpg"
+                alt="Hình ảnh phóng sự cưới 4" class="w-full h-full object-cover group-hover:scale-110 transition-transform" />
+            </div>
+            <div class="aspect-square bg-beMatToi overflow-hidden group">
+              <img src="public/images/bo-suu-tap-1/DSC_8733.jpg"
+                alt="Hình ảnh phóng sự cưới 5" class="w-full h-full object-cover group-hover:scale-110 transition-transform" />
+            </div>
+            <div class="aspect-square bg-beMatToi overflow-hidden group">
+              <img src="public/images/bo-suu-tap-1/DSC_8756.jpg"
+                alt="Hình ảnh phóng sự cưới 6" class="w-full h-full object-cover group-hover:scale-110 transition-transform" />
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Dòng bản quyền hoàn toàn bằng tiếng Việt -->
+      <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between text-[11px] text-xamNhat/60 gap-4">
+        <p>&copy; 2026 HANEUL WEDDING. Toàn bộ bản quyền thuộc về Haneul Wedding. Chuyên sâu về phóng sự cưới nghệ thuật.</p>
+        <div class="flex items-center space-x-6">
+          <a href="#dau-trang" class="hover:text-vangDong transition-colors">Chính Sách Bảo Mật</a>
+          <a href="#dau-trang" class="hover:text-vangDong transition-colors">Đạo Đức Phóng Sự Cưới</a>
+          <a href="#dau-trang" class="hover:text-vangDong transition-colors">Quy Trình Bàn Giao</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       11. HỘP THOẠI XEM ẢNH PHÓNG TO (Toàn màn hình)
+       ========================================================================= -->
+  <div id="hop-thoai-xem-anh"
+    class="fixed inset-0 z-50 bg-nenToi/98 backdrop-blur-3xl hidden flex-col justify-between p-4 md:p-8 transition-opacity duration-300">
+
+    <!-- Thanh đầu của hộp thoại xem ảnh -->
+    <div class="flex items-center justify-between z-20">
+      <div class="text-left">
+        <span id="phan-loai-anh" class="text-[9px] uppercase tracking-ratRong text-vangDong block">Bộ Ảnh Tiêu Biểu</span>
+        <h3 id="tieu-de-anh" class="font-serif text-xl md:text-2xl text-trangNga font-light">Tên bộ ảnh</h3>
+      </div>
+      <div class="flex items-center space-x-4">
+        <span id="bo-dem-anh" class="text-xs font-mono text-xamNhat">1 / 3</span>
+        <button id="nut-dong-xem-anh" aria-label="Đóng khung xem ảnh"
+          class="w-10 h-10 rounded-full kinh-mo-toi text-chuSang hover:text-vangDong flex items-center justify-center border border-white/20 hover:border-vangDong transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Khung hiển thị ảnh chính giữa -->
+    <div class="relative flex-1 flex items-center justify-center my-4 overflow-hidden">
+      <!-- Nút xem ảnh trước -->
+      <button id="nut-anh-truoc" aria-label="Xem ảnh trước"
+        class="absolute left-2 md:left-6 z-20 w-12 h-12 rounded-full kinh-mo-toi text-chuSang hover:text-vangDong flex items-center justify-center border border-white/20 hover:border-vangDong transition-all hover:scale-110">
+        <i data-lucide="chevron-left" class="w-6 h-6"></i>
+      </button>
+
+      <!-- Ảnh lớn -->
+      <div class="max-w-5xl max-h-[75vh] p-2 flex items-center justify-center">
+        <img id="anh-phong-to" src="" alt="Ảnh phóng sự cưới xem khổ lớn"
+          class="max-w-full max-h-[75vh] object-contain shadow-2xl transition-all duration-500 rounded-none border border-white/10" />
+      </div>
+
+      <!-- Nút xem ảnh tiếp theo -->
+      <button id="nut-anh-tiep" aria-label="Xem ảnh tiếp theo"
+        class="absolute right-2 md:right-6 z-20 w-12 h-12 rounded-full kinh-mo-toi text-chuSang hover:text-vangDong flex items-center justify-center border border-white/20 hover:border-vangDong transition-all hover:scale-110">
+        <i data-lucide="chevron-right" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- Đoạn mô tả bức ảnh phía dưới -->
+    <div class="text-center z-20">
+      <p id="mo-ta-anh" class="text-xs text-xamNhat max-w-xl mx-auto font-light leading-relaxed">Mô tả ảnh</p>
+    </div>
+
+  </div>
+
+  <!-- =========================================================================
+       12. HỘP THOẠI XÁC NHẬN GỬI THÀNH CÔNG
+       ========================================================================= -->
+  <div id="hop-thoai-thanh-cong"
+    class="fixed inset-0 z-50 bg-nenToi/90 backdrop-blur-xl hidden items-center justify-center p-6">
+    <div
+      class="max-w-md w-full the-kinh p-8 md:p-10 text-center border border-vangDong shadow-2xl animate-[fadeIn_0.5s_ease]">
+      <div
+        class="w-16 h-16 rounded-full bg-vangDong/15 border border-vangDong flex items-center justify-center mx-auto mb-6 text-vangDong">
+        <i data-lucide="check" class="w-8 h-8"></i>
+      </div>
+      <span class="text-[10px] uppercase tracking-ratRong text-vangDong block mb-2 font-medium">Tiếp Nhận Thành Công</span>
+      <h3 class="font-serif text-2xl md:text-3xl text-trangNga font-light mb-4">Cảm Ơn Hai Bạn Đã Chọn Haneul Wedding</h3>
+      <p class="text-xs text-chuSang/75 font-light leading-relaxed mb-6">
+        Thông tin ngày cưới đã được chuyển trực tiếp đến Trưởng nhóm nhiếp ảnh. Chúng tôi sẽ kiểm tra lịch trống và liên hệ lại qua điện thoại hoặc Zalo trong vòng 12 giờ để gửi bảng báo giá chi tiết và brochure ảnh mẫu.
+      </p>
+      <button id="nut-dong-thanh-cong"
+        class="px-8 py-3 bg-vangDong text-nenToi text-xs uppercase tracking-widest hover:bg-vangDong-nhat font-semibold transition-colors">
+        Đóng Thông Báo
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       13. MÃ NGUỒN JAVASCRIPT ĐIỀU KHIỂN
+       ========================================================================= -->
+  <script>
+    // Khởi tạo các biểu tượng đồ họa
+    lucide.createIcons();
+
+    // Dữ liệu 40 ảnh thực tế cho Bộ Sưu Tập 1 (từ thư mục public/images/bo-suu-tap-1/)
+    const danhSachTepBo1 = [
+      "Anh Bia.jpg", "DSC_8685.jpg", "DSC_8703.jpg", "DSC_8710.jpg", "DSC_8729.jpg",
+      "DSC_8733.jpg", "DSC_8756.jpg", "DSC_8762.jpg", "DSC_8863.jpg", "DSC_8902.jpg",
+      "DSC_8908.jpg", "DSC_8926.jpg", "DSC_8941.jpg", "DSC_9028.jpg", "DSC_9029.jpg",
+      "DSC_9035.jpg", "DSC_9038.jpg", "DSC_9047.jpg", "DSC_9281.jpg", "DSC_9294.jpg",
+      "DSC_9372.jpg", "DSC_9422.jpg", "DSC_9426.jpg", "DSC_9437.jpg", "DSC_9482.jpg",
+      "DSC_9488.jpg", "DSC_9503.jpg", "DSC_9511.jpg", "DSC_9518.jpg", "DSC_9539.jpg",
+      "DSC_9551.jpg", "DSC_9564.jpg", "DSC_9580.jpg", "DSC_9583.jpg", "DSC_9588.jpg",
+      "DSC_9608.jpg", "DSC_9617.jpg", "DSC_9630.jpg", "DSC_9650.jpg", "DSC_9659.jpg"
+    ];
+
+    const danhSachAnhBo1 = danhSachTepBo1.map((tenTep, i) => ({
+      duongDan: `public/images/bo-suu-tap-1/${tenTep}`,
+      tieuDe: i === 0 ? "Ảnh Bìa · Minh Đức & Kim Ngân" : `Khoảnh Khắc ${i + 1} · Minh Đức & Kim Ngân`,
+      phanLoai: "Bộ Sưu Tập 01 · Thanh Liêm, Ninh Bình",
+      moTa: "Khoảnh khắc phóng sự cưới chân thực ghi lại những cảm xúc vỡ òa, nụ cười rạng rỡ và giây phút thiêng liêng của Minh Đức & Kim Ngân tại Thanh Liêm, Ninh Bình do Haneul Wedding thực hiện."
+    }));
+
+    // Dữ liệu 17 ảnh thực tế cho Bộ Sưu Tập 2 (từ thư mục public/images/bo-suu-tap-2/)
+    const danhSachTepBo2 = [
+      "Anh Bia.jpg",
+      "1 (5) copy.jpg", "1 (10) copy.jpg", "1 (11) copy.jpg", "1 (14) copy.jpg",
+      "1 (15) copy.jpg", "1 (16) copy.jpg", "1 (19) copy.jpg", "1 (20) copy.jpg",
+      "1 (23) copy.jpg", "1 (25) copy.jpg", "1 (29) copy.jpg", "1 (36) copy.jpg",
+      "1 (40) copy.jpg", "1 (43) copy.jpg", "1 (44) copy.jpg", "1 (46) copy.jpg"
+    ];
+
+    const danhSachAnhBo2 = danhSachTepBo2.map((tenTep, i) => ({
+      duongDan: `public/images/bo-suu-tap-2/${tenTep}`,
+      tieuDe: i === 0 ? "Ảnh Bìa · Khắc Nam & Phương Thảo" : `Khoảnh Khắc ${i + 1} · Khắc Nam & Phương Thảo`,
+      phanLoai: "Bộ Sưu Tập 02 · Hòa Mạc, Hà Nam",
+      moTa: "Khoảnh khắc phóng sự cưới chân thực ghi lại niềm vui vỡ òa và giây phút lắng đọng của Khắc Nam & Phương Thảo tại Hòa Mạc, Hà Nam do Haneul Wedding thực hiện."
+    }));
+
+    // Dữ liệu 80 ảnh thực tế cho Bộ Sưu Tập 3 (từ thư mục public/images/bo-suu-tap-3/)
+    const danhSachTepBo3 = [
+      "1 (1).JPG", "1 (2).JPG", "1 (3).JPG", "1 (4).JPG", "1 (5).JPG", "1 (6).JPG", "1 (7).JPG", "1 (8).JPG", "1 (9).JPG", "1 (10).JPG", "1 (11).JPG", "1 (12).JPG", "1 (13).JPG", "1 (14).JPG", "1 (15).JPG", "1 (16).JPG",
+      "2 (1).JPG", "2 (2).JPG", "2 (3).JPG", "2 (4).JPG", "2 (5).JPG", "2 (6).JPG", "2 (7).JPG", "2 (8).JPG", "2 (9).JPG", "2 (10).JPG", "2 (11).JPG", "2 (12).JPG", "2 (13).JPG", "2 (14).JPG", "2 (15).JPG", "2 (16).JPG", "2 (17).JPG", "2 (18).JPG", "2 (19).JPG",
+      "3 (1).JPG", "3 (2).JPG", "3 (3).JPG", "3 (4).JPG", "3 (5).JPG", "3 (6).JPG", "3 (7).JPG",
+      "4 (1).JPG", "4 (5).JPG", "4 (6).JPG", "4 (7).JPG", "4 (8).JPG", "4 (9).JPG", "4 (10).JPG", "4 (11).JPG", "4 (12).JPG", "4 (13).JPG", "4 (14).JPG", "4 (15).JPG", "4 (16).JPG",
+      "5 (1).JPG", "5 (2).JPG", "5 (3).JPG", "5 (4).JPG", "5 (5).JPG", "5 (6).JPG", "5 (7).JPG", "5 (8).JPG", "5 (9).JPG", "5 (10).JPG", "5 (11).JPG", "5 (12).JPG", "5 (13).JPG", "5 (14).JPG", "5 (15).JPG", "5 (16).JPG",
+      "6 (1).JPG", "6 (2).JPG", "6 (3).JPG", "6 (4).JPG", "6 (5).JPG", "6 (6).JPG", "6 (7).JPG", "6 (8).JPG", "6 (9).JPG"
+    ];
+
+    const danhSachAnhBo3 = danhSachTepBo3.map((tenTep, i) => ({
+      duongDan: `public/images/bo-suu-tap-3/${tenTep}`,
+      tieuDe: i === 0 ? "Ảnh Bìa · Lê Hải & Minh Anh" : `Khoảnh Khắc ${i + 1} · Lê Hải & Minh Anh`,
+      phanLoai: "Bộ Sưu Tập 03 · Ứng Hòa, Hà Nội",
+      moTa: "Khoảnh khắc phóng sự cưới chân thực ghi lại niềm hạnh phúc đong đầy và nụ cười rạng rỡ của Lê Hải & Minh Anh tại Ứng Hòa, Hà Nội do Haneul Wedding thực hiện."
+    }));
+
+    let danhSachHienTai = danhSachAnhBo1;
+    let viTriAnhHienTai = 0;
+
+    // Hiệu ứng thanh điều hướng khi cuộn trang
+    const thanhDauTrang = document.getElementById('thanh-dau-trang');
+    const nutVeDauTrang = document.getElementById('nut-ve-dau-trang');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 80) {
+        thanhDauTrang.classList.add('bg-nenToi/90', 'backdrop-blur-xl', 'py-4', 'border-white/10', 'shadow-2xl');
+        thanhDauTrang.classList.remove('py-6', 'border-transparent');
+      } else {
+        thanhDauTrang.classList.remove('bg-nenToi/90', 'backdrop-blur-xl', 'py-4', 'border-white/10', 'shadow-2xl');
+        thanhDauTrang.classList.add('py-6', 'border-transparent');
+      }
+
+      if (window.scrollY > 600) {
+        nutVeDauTrang.classList.remove('opacity-0', 'pointer-events-none');
+        nutVeDauTrang.classList.add('opacity-100', 'pointer-events-auto');
+      } else {
+        nutVeDauTrang.classList.add('opacity-0', 'pointer-events-none');
+        nutVeDauTrang.classList.remove('opacity-100', 'pointer-events-auto');
+      }
+    });
+
+    nutVeDauTrang.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Điều khiển menu trên điện thoại
+    const nutMoMenu = document.getElementById('nut-mo-menu');
+    const nutDongMenu = document.getElementById('nut-dong-menu');
+    const bangMenuDiDong = document.getElementById('bang-menu-di-dong');
+    const cacLienKetDiDong = document.querySelectorAll('.lien-ket-di-dong');
+
+    function moMenuDiDong() {
+      bangMenuDiDong.classList.remove('opacity-0', 'pointer-events-none');
+      bangMenuDiDong.classList.add('opacity-100', 'pointer-events-auto');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function dongMenuDiDong() {
+      bangMenuDiDong.classList.add('opacity-0', 'pointer-events-none');
+      bangMenuDiDong.classList.remove('opacity-100', 'pointer-events-auto');
+      document.body.style.overflow = '';
+    }
+
+    nutMoMenu.addEventListener('click', moMenuDiDong);
+    nutDongMenu.addEventListener('click', dongMenuDiDong);
+    cacLienKetDiDong.forEach(lienKet => {
+      lienKet.addEventListener('click', dongMenuDiDong);
+    });
+
+    // Điều khiển hộp thoại xem ảnh phóng to
+    const hopThoaiXemAnh = document.getElementById('hop-thoai-xem-anh');
+    const anhPhongTo = document.getElementById('anh-phong-to');
+    const tieuDeAnh = document.getElementById('tieu-de-anh');
+    const phanLoaiAnh = document.getElementById('phan-loai-anh');
+    const moTaAnh = document.getElementById('mo-ta-anh');
+    const boDemAnh = document.getElementById('bo-dem-anh');
+    const nutDongXemAnh = document.getElementById('nut-dong-xem-anh');
+    const nutAnhTruoc = document.getElementById('nut-anh-truoc');
+    const nutAnhTiep = document.getElementById('nut-anh-tiep');
+
+    function capNhatKhungXemAnh(chiSo) {
+      viTriAnhHienTai = (chiSo + danhSachHienTai.length) % danhSachHienTai.length;
+      const duLieu = danhSachHienTai[viTriAnhHienTai];
+      anhPhongTo.src = duLieu.duongDan;
+      tieuDeAnh.textContent = duLieu.tieuDe;
+      phanLoaiAnh.textContent = duLieu.phanLoai;
+      moTaAnh.textContent = duLieu.moTa;
+      boDemAnh.textContent = `${viTriAnhHienTai + 1} / ${danhSachHienTai.length}`;
+    }
+
+    function moHopXemAnh(chiSoBo = 0, chiSoAnh = 0) {
+      if (chiSoBo === 0) {
+        danhSachHienTai = danhSachAnhBo1;
+      } else if (chiSoBo === 1) {
+        danhSachHienTai = danhSachAnhBo2;
+      } else {
+        danhSachHienTai = danhSachAnhBo3;
+      }
+      capNhatKhungXemAnh(chiSoAnh);
+      hopThoaiXemAnh.classList.remove('hidden');
+      hopThoaiXemAnh.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function dongHopXemAnh() {
+      hopThoaiXemAnh.classList.add('hidden');
+      hopThoaiXemAnh.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    nutDongXemAnh.addEventListener('click', dongHopXemAnh);
+    nutAnhTruoc.addEventListener('click', () => capNhatKhungXemAnh(viTriAnhHienTai - 1));
+    nutAnhTiep.addEventListener('click', () => capNhatKhungXemAnh(viTriAnhHienTai + 1));
+
+    window.addEventListener('keydown', (e) => {
+      if (!hopThoaiXemAnh.classList.contains('hidden')) {
+        if (e.key === 'Escape') dongHopXemAnh();
+        if (e.key === 'ArrowLeft') capNhatKhungXemAnh(viTriAnhHienTai - 1);
+        if (e.key === 'ArrowRight') capNhatKhungXemAnh(viTriAnhHienTai + 1);
+      }
+    });
+
+    // Chọn gói dịch vụ tự động cuộn đến biểu mẫu
+    function chonGoiDichVu(tenGoi) {
+      const oChonGoi = document.getElementById('goi-quan-tam');
+      if (oChonGoi) {
+        for (let i = 0; i < oChonGoi.options.length; i++) {
+          if (oChonGoi.options[i].value.includes(tenGoi) || oChonGoi.options[i].text.includes(tenGoi)) {
+            oChonGoi.selectedIndex = i;
+            break;
+          }
+        }
+      }
+      const phanLienHe = document.getElementById('lien-he');
+      phanLienHe.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Trình chiếu cảm nhận của các cặp đôi
+    const cacTrangCamNhan = document.querySelectorAll('.trang-cam-nhan');
+    const cacNutCham = document.querySelectorAll('.nut-cham');
+    const nutNhanXetTruoc = document.getElementById('nut-nhan-xet-truoc');
+    const nutNhanXetTiep = document.getElementById('nut-nhan-xet-tiep');
+    let trangCamNhanHienTai = 0;
+
+    function hienThiCamNhan(chiSo) {
+      trangCamNhanHienTai = (chiSo + cacTrangCamNhan.length) % cacTrangCamNhan.length;
+      cacTrangCamNhan.forEach((trang, i) => {
+        if (i === trangCamNhanHienTai) {
+          trang.classList.remove('hidden');
+          trang.classList.add('block');
+        } else {
+          trang.classList.add('hidden');
+          trang.classList.remove('block');
+        }
+      });
+      cacNutCham.forEach((cham, i) => {
+        if (i === trangCamNhanHienTai) {
+          cham.classList.add('bg-vangDong');
+          cham.classList.remove('bg-white/20');
+        } else {
+          cham.classList.remove('bg-vangDong');
+          cham.classList.add('bg-white/20');
+        }
+      });
+    }
+
+    nutNhanXetTruoc.addEventListener('click', () => hienThiCamNhan(trangCamNhanHienTai - 1));
+    nutNhanXetTiep.addEventListener('click', () => hienThiCamNhan(trangCamNhanHienTai + 1));
+    cacNutCham.forEach((cham, chiSo) => {
+      cham.addEventListener('click', () => hienThiCamNhan(chiSo));
+    });
+
+    // Tự động chuyển lời nhận xét sau mỗi 7 giây
+    setInterval(() => {
+      hienThiCamNhan(trangCamNhanHienTai + 1);
+    }, 7000);
+
+    // Xử lý gửi biểu mẫu tư vấn
+    const bieuMauTuVan = document.getElementById('bieu-mau-tu-van');
+    const nutGuiBieuMau = document.getElementById('nut-gui-bieu-mau');
+    const chuNutGui = document.getElementById('chu-nut-gui');
+    const vongXoayTai = document.getElementById('vong-xoay-tai');
+    const hopThoaiThanhCong = document.getElementById('hop-thoai-thanh-cong');
+    const nutDongThanhCong = document.getElementById('nut-dong-thanh-cong');
+
+    bieuMauTuVan.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      chuNutGui.textContent = "Đang gửi yêu cầu tư vấn...";
+      vongXoayTai.classList.remove('hidden');
+      nutGuiBieuMau.disabled = true;
+
+      setTimeout(() => {
+        chuNutGui.textContent = "Gửi Yêu Cầu Tư Vấn";
+        vongXoayTai.classList.add('hidden');
+        nutGuiBieuMau.disabled = false;
+
+        hopThoaiThanhCong.classList.remove('hidden');
+        hopThoaiThanhCong.classList.add('flex');
+        bieuMauTuVan.reset();
+      }, 1100);
+    });
+
+    nutDongThanhCong.addEventListener('click', () => {
+      hopThoaiThanhCong.classList.add('hidden');
+      hopThoaiThanhCong.classList.remove('flex');
+    });
+
+    // =========================================================================
+    // TỰ ĐỘNG PHÁT NHẠC NỀN: BÀI HÁT "RƯỚC NÀNG - BÌN" (YouTube IFrame API)
+    // Đường dẫn: https://www.youtube.com/watch?v=zYCZgI57xw4
+    // =========================================================================
+    const MA_VIDEO_YOUTUBE = 'zYCZgI57xw4';
+    let trinhPhatYoutube = null;
+    let daSanSangYoutube = false;
+    let dangPhatNhac = false;
+
+    const nutAmThanh = document.getElementById('nut-am-thanh');
+    const bieuTuongTat = document.getElementById('bieu-tuong-tat');
+    const bieuTuongBat = document.getElementById('bieu-tuong-bat');
+    const vanBanAmThanh = document.getElementById('van-ban-am-thanh');
+
+    function capNhatGiaoDienPhat(dangPhat) {
+      dangPhatNhac = dangPhat;
+      if (dangPhat) {
+        bieuTuongTat.classList.add('hidden');
+        bieuTuongBat.classList.remove('hidden');
+        vanBanAmThanh.textContent = "Nhạc cưới: Rước Nàng (Đang Bật)";
+      } else {
+        bieuTuongTat.classList.remove('hidden');
+        bieuTuongBat.classList.add('hidden');
+        vanBanAmThanh.textContent = "Nhạc cưới: Rước Nàng (Đang Tắt)";
+      }
+    }
+
+    let daCuonTrang = false;
+    let nguoiDungChuDongTat = false;
+
+    // Định nghĩa hàm khởi tạo trình phát trước để tránh lỗi race condition khi API tải xong
+    window.onYouTubeIframeAPIReady = function () {
+      khoiTaoTrinhPhatYouTube();
+    };
+
+    function khoiTaoTrinhPhatYouTube() {
+      if (trinhPhatYoutube) return;
+      try {
+        const cauHinhPhat = {
+          'autoplay': 1,
+          'mute': 1, // Bắt đầu ở chế độ im lặng để 100% trình duyệt cho phép tự động phát
+          'controls': 0,
+          'loop': 1,
+          'playlist': MA_VIDEO_YOUTUBE,
+          'playsinline': 1,
+          'rel': 0,
+          'modestbranding': 1,
+          'enablejsapi': 1
+        };
+
+        // Chỉ bổ sung origin khi truy cập qua giao thức http/https, tránh lỗi origin=undefined trên file://
+        if (window.location.protocol && window.location.protocol.startsWith('http') && window.location.origin) {
+          cauHinhPhat.origin = window.location.origin;
+        }
+
+        trinhPhatYoutube = new YT.Player('trinh-phat-youtube', {
+          height: '200',
+          width: '200',
+          videoId: MA_VIDEO_YOUTUBE,
+          playerVars: cauHinhPhat,
+          events: {
+            'onReady': onPlayerReady,
+            'onStateChange': onPlayerStateChange,
+            'onError': onPlayerError
+          }
+        });
+      } catch (loi) {
+        console.warn("Đang chuẩn bị trình phát bài hát:", loi);
+      }
+    }
+
+    function onPlayerReady(event) {
+      daSanSangYoutube = true;
+      try {
+        event.target.mute();
+        event.target.playVideo();
+        // Nếu người dùng đã cuộn trang hoặc trang đang ở vị trí cuộn, bật tiếng 100% ngay
+        if (daCuonTrang || window.scrollY > 10) {
+          event.target.unMute();
+          event.target.setVolume(100);
+          capNhatGiaoDienPhat(true);
+        } else {
+          capNhatGiaoDienPhat(false);
+        }
+      } catch (e) {
+        console.warn("Khởi động phát ban đầu:", e);
+      }
+    }
+
+    function onPlayerStateChange(event) {
+      // 1: PLAYING, 2: PAUSED, 0: ENDED, 3: BUFFERING
+      if (event.data === 1) {
+        if (trinhPhatYoutube && trinhPhatYoutube.isMuted && !trinhPhatYoutube.isMuted()) {
+          capNhatGiaoDienPhat(true);
+        }
+      } else if (event.data === 2 || event.data === 0) {
+        capNhatGiaoDienPhat(false);
+      }
+    }
+
+    function onPlayerError(event) {
+      console.warn("Lỗi YouTube Player API mã:", event.data);
+    }
+
+    // Nạp thư viện YouTube API an toàn
+    if (window.YT && window.YT.Player) {
+      khoiTaoTrinhPhatYouTube();
+    } else if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
+      const theScript = document.createElement('script');
+      theScript.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(theScript);
+    }
+
+    // =========================================================================
+    // MÃ PHÁT ÂM THANH KHI CUỘN TRANG (Scroll Audio Trigger)
+    // Tự động bật bài hát "Rước Nàng - Bìn" ở mức 100% ngay khi cuộn trang
+    // =========================================================================
+    function phatNhacKhiCuonTrang() {
+      if (nguoiDungChuDongTat) return; // Nếu người dùng đã chủ động bấm tắt thì không tự bật lại khi cuộn
+      daCuonTrang = true;
+
+      if (trinhPhatYoutube && daSanSangYoutube) {
+        try {
+          trinhPhatYoutube.unMute();
+          trinhPhatYoutube.setVolume(100);
+          trinhPhatYoutube.playVideo();
+          capNhatGiaoDienPhat(true);
+        } catch (loi) {
+          console.warn("Lỗi phát nhạc khi cuộn trang:", loi);
+        }
+      }
+    }
+
+    // Lắng nghe sự kiện cuộn trang từ mọi thao tác (lăn chuột, lướt ngón tay trên điện thoại, phím cuộn)
+    window.addEventListener('scroll', phatNhacKhiCuonTrang, { passive: true });
+    window.addEventListener('wheel', phatNhacKhiCuonTrang, { passive: true });
+    window.addEventListener('touchmove', phatNhacKhiCuonTrang, { passive: true });
+
+    // Bổ sung các tương tác chạm, click, nhấn phím bất kỳ
+    ['click', 'touchstart', 'mousedown', 'keydown'].forEach(kieuSuKien => {
+      window.addEventListener(kieuSuKien, phatNhacKhiCuonTrang, { once: true, passive: true });
+    });
+
+    // Nút điều khiển âm thanh thủ công ở góc dưới màn hình
+    nutAmThanh.addEventListener('click', (e) => {
+      e.stopPropagation();
+      daCuonTrang = true;
+      if (trinhPhatYoutube && daSanSangYoutube) {
+        try {
+          const trangThai = trinhPhatYoutube.getPlayerState ? trinhPhatYoutube.getPlayerState() : -1;
+          const dangImLang = trinhPhatYoutube.isMuted ? trinhPhatYoutube.isMuted() : false;
+          if (trangThai === 1 && !dangImLang) {
+            nguoiDungChuDongTat = true; // Ghi nhận người dùng chủ động tắt
+            trinhPhatYoutube.pauseVideo();
+            capNhatGiaoDienPhat(false);
+          } else {
+            nguoiDungChuDongTat = false; // Bật lại âm thanh
+            trinhPhatYoutube.unMute();
+            trinhPhatYoutube.setVolume(100);
+            trinhPhatYoutube.playVideo();
+            capNhatGiaoDienPhat(true);
+          }
+        } catch (loi) {
+          console.warn("Thao tác trình phát âm thanh:", loi);
+        }
+      } else {
+        nguoiDungChuDongTat = false;
+        capNhatGiaoDienPhat(true);
+      }
+    });
+
+    // =========================================================================
+    // 10. HIỆU ỨNG ĐỘNG KHI CUỘN TRANG (Scroll Reveal & Progress Bar)
+    // =========================================================================
+    // Cập nhật thanh tiến trình cuộn màu vàng đồng trên đỉnh trang
+    function capNhatTienTrinhCuon() {
+      const thanhTienTrinh = document.getElementById('thanh-tien-trinh-cuon');
+      if (!thanhTienTrinh) return;
+      const chieuCaoCuonToiDa = document.documentElement.scrollHeight - window.innerHeight;
+      if (chieuCaoCuonToiDa > 0) {
+        const phanTram = Math.min(100, Math.max(0, (window.scrollY / chieuCaoCuonToiDa) * 100));
+        thanhTienTrinh.style.width = phanTram.toFixed(2) + '%';
+      }
+    }
+
+    window.addEventListener('scroll', capNhatTienTrinhCuon, { passive: true });
+    window.addEventListener('resize', capNhatTienTrinhCuon, { passive: true });
+
+    // Khởi tạo IntersectionObserver quan sát các khối nội dung cuộn vào màn hình
+    function khoiTaoHieuUngCuonTrang() {
+      const danhSachPhanTuCuon = document.querySelectorAll('.cuon-len, .cuon-trai, .cuon-phai, .cuon-phong-to');
+      if (!danhSachPhanTuCuon.length) return;
+
+      if ('IntersectionObserver' in window) {
+        const boQuanSat = new IntersectionObserver((cacPhanTu, observer) => {
+          cacPhanTu.forEach(muc => {
+            if (muc.isIntersecting) {
+              muc.target.classList.add('da-hien-ra');
+              observer.unobserve(muc.target); // Hiển thị 1 lần mượt mà, không giật lag
+            }
+          });
+        }, {
+          threshold: 0.12,
+          rootMargin: '0px 0px -40px 0px'
+        });
+
+        danhSachPhanTuCuon.forEach(el => boQuanSat.observe(el));
+      } else {
+        // Dự phòng cho trình duyệt cũ
+        danhSachPhanTuCuon.forEach(el => el.classList.add('da-hien-ra'));
+      }
+
+      // Kích hoạt tính toán tiến trình cuộn ban đầu
+      capNhatTienTrinhCuon();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', khoiTaoHieuUngCuonTrang);
+    } else {
+      khoiTaoHieuUngCuonTrang();
+    }
+
+    // =========================================================================
+    // 11. HIỆU ỨNG NỀN CHUYỂN ĐỘNG: ĐOM ĐÓM VÀNG & ĐỐM SÁNG CON TRỎ (Floating Golden Particles)
+    // =========================================================================
+    function khoiTaoNenChuyenDongHatVang() {
+      const canvas = document.getElementById('nen-hat-vang');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d', { alpha: true });
+      if (!ctx) return;
+
+      let chieuRong = 0;
+      let chieuCao = 0;
+      let danhSachHat = [];
+      let vanTocCuon = 0;
+      let viTriCuonCu = window.scrollY || 0;
+      let yeuCauKhungHinh = null;
+      let dangChay = true;
+
+      // Cân chỉnh kích thước Canvas chuẩn độ phân giải màn hình
+      function dieuChinhKichThuoc() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        chieuRong = window.innerWidth;
+        chieuCao = window.innerHeight;
+        canvas.width = chieuRong * dpr;
+        canvas.height = chieuCao * dpr;
+        ctx.scale(dpr, dpr);
+        taoDanhSachHat();
+      }
+
+      // Lớp hạt bụi vàng / đom đóm ánh kim
+      class HatVang {
+        constructor(ngauNhienY = true) {
+          this.x = Math.random() * chieuRong;
+          this.y = ngauNhienY ? Math.random() * chieuCao : chieuCao + 15;
+          const laHatBokeh = Math.random() < 0.18;
+          this.banKinh = laHatBokeh ? (Math.random() * 2.2 + 1.8) : (Math.random() * 1.3 + 0.6);
+          this.laHatBokeh = laHatBokeh;
+          this.doMoGoc = laHatBokeh ? (Math.random() * 0.35 + 0.15) : (Math.random() * 0.45 + 0.2);
+          this.doMo = this.doMoGoc;
+          this.tocDoY = Math.random() * 0.32 + 0.14; // Trôi lên từ từ
+          this.tocDoX = (Math.random() - 0.5) * 0.2;
+          this.goc = Math.random() * Math.PI * 2;
+          this.tocDoGoc = Math.random() * 0.02 + 0.006;
+          
+          // Bộ màu vàng ánh kim champagne cao cấp
+          const boMau = ['223, 202, 173', '197, 168, 128', '245, 230, 200', '210, 180, 140'];
+          this.mau = boMau[Math.floor(Math.random() * boMau.length)];
+        }
+
+        capNhat(lucCuon) {
+          this.goc += this.tocDoGoc;
+          this.x += this.tocDoX + Math.sin(this.goc) * 0.35;
+          this.y -= (this.tocDoY + lucCuon);
+          this.doMo = this.doMoGoc + Math.sin(this.goc * 1.8) * 0.16;
+
+          // Xử lý khi hạt bay ra khỏi màn hình
+          if (this.y < -25) {
+            this.y = chieuCao + 15;
+            this.x = Math.random() * chieuRong;
+          } else if (this.y > chieuCao + 25) {
+            this.y = -15;
+            this.x = Math.random() * chieuRong;
+          }
+          if (this.x < -25) this.x = chieuRong + 15;
+          if (this.x > chieuRong + 25) this.x = -15;
+        }
+
+        ve(nguCanh) {
+          nguCanh.save();
+          nguCanh.beginPath();
+          nguCanh.arc(this.x, this.y, this.banKinh, 0, Math.PI * 2);
+          const anphaHienTai = Math.max(0.04, Math.min(0.9, this.doMo));
+          nguCanh.fillStyle = `rgba(${this.mau}, ${anphaHienTai})`;
+
+          if (this.laHatBokeh) {
+            nguCanh.shadowBlur = this.banKinh * 3.5;
+            nguCanh.shadowColor = `rgba(${this.mau}, 0.7)`;
+          } else {
+            nguCanh.shadowBlur = this.banKinh * 1.5;
+            nguCanh.shadowColor = `rgba(${this.mau}, 0.4)`;
+          }
+
+          nguCanh.fill();
+          nguCanh.restore();
+        }
+      }
+
+      function taoDanhSachHat() {
+        danhSachHat = [];
+        // Số lượng hạt nhẹ nhàng: 45 hạt trên máy tính, 25 hạt trên điện thoại
+        const soLuong = window.innerWidth < 768 ? 26 : 48;
+        for (let i = 0; i < soLuong; i++) {
+          danhSachHat.push(new HatVang(true));
+        }
+      }
+
+      // Theo dõi tốc độ cuộn trang để tạo hiệu ứng phản hồi quán tính mượt mà
+      function theoDoiCuonTrang() {
+        const viTriHienTai = window.scrollY || 0;
+        const doChenhLech = viTriHienTai - viTriCuonCu;
+        viTriCuonCu = viTriHienTai;
+        vanTocCuon += doChenhLech * 0.08;
+      }
+
+      window.addEventListener('scroll', theoDoiCuonTrang, { passive: true });
+      window.addEventListener('resize', () => {
+        dieuChinhKichThuoc();
+      }, { passive: true });
+
+      // Vòng lặp kết xuất đồ họa Canvas 60fps
+      function vongLapHoatHoa() {
+        if (!dangChay) return;
+
+        ctx.clearRect(0, 0, chieuRong, chieuCao);
+
+        // Giảm dần quán tính cuộn
+        vanTocCuon *= 0.92;
+        if (Math.abs(vanTocCuon) < 0.01) vanTocCuon = 0;
+
+        for (let i = 0; i < danhSachHat.length; i++) {
+          danhSachHat[i].capNhat(vanTocCuon);
+          danhSachHat[i].ve(ctx);
+        }
+
+        yeuCauKhungHinh = requestAnimationFrame(vongLapHoatHoa);
+      }
+
+      // Tạm dừng khi tab chuyển sang nền để tiết kiệm năng lượng
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          dangChay = false;
+          if (yeuCauKhungHinh) cancelAnimationFrame(yeuCauKhungHinh);
+        } else {
+          dangChay = true;
+          viTriCuonCu = window.scrollY || 0;
+          vongLapHoatHoa();
+        }
+      });
+
+      dieuChinhKichThuoc();
+      vongLapHoatHoa();
+    }
+
+    // Hiệu ứng đốm sáng vàng ấm chuyển động theo con trỏ chuột
+    function khoiTaoAnhSangConTro() {
+      const domSang = document.getElementById('dom-sang-con-tro');
+      if (!domSang || !window.matchMedia('(pointer: fine)').matches) return;
+
+      let mucTieuX = window.innerWidth / 2;
+      let mucTieuY = window.innerHeight / 2;
+      let toaDoX = mucTieuX;
+      let toaDoY = mucTieuY;
+      let daHienThi = false;
+
+      window.addEventListener('mousemove', (e) => {
+        mucTieuX = e.clientX;
+        mucTieuY = e.clientY;
+        if (!daHienThi) {
+          daHienThi = true;
+          domSang.style.opacity = '1';
+        }
+      }, { passive: true });
+
+      document.addEventListener('mouseleave', () => {
+        domSang.style.opacity = '0';
+        daHienThi = false;
+      });
+
+      function capNhatViTriConTro() {
+        toaDoX += (mucTieuX - toaDoX) * 0.075;
+        toaDoY += (mucTieuY - toaDoY) * 0.075;
+        domSang.style.transform = `translate3d(${toaDoX}px, ${toaDoY}px, 0) translate(-50%, -50%)`;
+        requestAnimationFrame(capNhatViTriConTro);
+      }
+
+      requestAnimationFrame(capNhatViTriConTro);
+    }
+
+    // Xử lý ẩn màn hình tải trang nghệ thuật (Luxury Preloader Fade Out)
+    function anManHinhCho() {
+      const manHinhCho = document.getElementById('man-hinh-cho');
+      if (!manHinhCho || manHinhCho.dataset.daAn) return;
+      manHinhCho.dataset.daAn = 'true';
+      manHinhCho.style.opacity = '0';
+      manHinhCho.style.pointerEvents = 'none';
+      setTimeout(() => {
+        if (manHinhCho && manHinhCho.parentNode) {
+          manHinhCho.parentNode.removeChild(manHinhCho);
+        }
+      }, 750);
+    }
+
+    window.addEventListener('load', () => {
+      setTimeout(anManHinhCho, 350);
+    });
+    // Giới hạn an toàn tối đa 1.8s đề phòng mạng chậm
+    setTimeout(anManHinhCho, 1800);
+
+    // Khởi động các hiệu ứng nền
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => {
+        khoiTaoNenChuyenDongHatVang();
+        khoiTaoAnhSangConTro();
+      });
+    } else {
+      khoiTaoNenChuyenDongHatVang();
+      khoiTaoAnhSangConTro();
+    }
+  </script>
+</body>
+
+</html>
