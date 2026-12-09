@@ -325,6 +325,43 @@
     </div>
   </div>
 
+  <!-- Màn hình chào mừng tối giản sang trọng (Welcome Overlay) -->
+  <div id="man-hinh-chao"
+    class="fixed inset-0 z-[9995] bg-nenToi hat-phim flex flex-col items-center justify-center px-6 text-center transition-opacity duration-700 ease-out"
+    role="dialog" aria-modal="true" aria-labelledby="tieu-de-chao">
+    <!-- Ánh sáng vàng ấm nhẹ ở trung tâm -->
+    <div class="absolute inset-0 pointer-events-none"
+      style="background: radial-gradient(circle at 50% 45%, rgba(197, 168, 128, 0.12) 0%, rgba(12, 12, 14, 0) 60%);"
+      aria-hidden="true"></div>
+
+    <div class="relative z-10 flex flex-col items-center max-w-md w-full select-none">
+      <!-- Biểu trưng vòng tròn tối giản -->
+      <div class="relative w-16 h-16 mb-7 flex items-center justify-center">
+        <div class="absolute inset-0 rounded-full border border-vangDong/35"></div>
+        <div class="absolute inset-1.5 rounded-full border border-vangDong/15"></div>
+        <span class="font-serif text-xl text-vangDong tracking-widest font-light">H</span>
+      </div>
+
+      <!-- Logo Haneul Wedding -->
+      <h2 id="tieu-de-chao"
+        class="font-serif text-3xl sm:text-4xl md:text-5xl text-trangNga tracking-[0.22em] font-light mb-2.5">
+        HANEUL WEDDING
+      </h2>
+      <p class="text-[10px] sm:text-[11px] uppercase tracking-ratRong text-vangDong font-light">
+        Phóng Sự Cưới Nghệ Thuật
+      </p>
+
+      <div class="w-20 h-[1px] bg-gradient-to-r from-transparent via-vangDong/65 to-transparent my-8"></div>
+
+      <!-- Nút Khám Phá Ngay -->
+      <button id="nut-kham-pha-ngay" type="button"
+        class="group relative inline-flex items-center justify-center px-9 py-3.5 rounded-full border border-vangDong/60 bg-vangDong/10 hover:bg-vangDong text-vangDong-nhat hover:text-nenToi text-[11px] sm:text-xs uppercase tracking-[0.28em] font-medium transition-all duration-500 shadow-[0_0_30px_rgba(197,168,128,0.12)] hover:shadow-[0_0_35px_rgba(197,168,128,0.35)] cursor-pointer"
+        style="-webkit-tap-highlight-color: transparent; touch-action: manipulation;">
+        <span>KHÁM PHÁ NGAY</span>
+      </button>
+    </div>
+  </div>
+
   <!-- Thanh tiến trình cuộn trang màu vàng đồng sang trọng -->
   <div id="thanh-tien-trinh-cuon"
     class="fixed top-0 left-0 h-[2.5px] bg-gradient-to-r from-vangDong-dam via-vangDong to-vangDong-nhat z-[9999] pointer-events-none transition-all duration-75"
@@ -1912,6 +1949,9 @@
     const bieuTuongBat = document.getElementById('bieu-tuong-bat');
     const vongSongNhac = document.getElementById('vong-song-nhac');
 
+    const manHinhChao = document.getElementById('man-hinh-chao');
+    const nutKhamPhaNgay = document.getElementById('nut-kham-pha-ngay');
+
     let daBatNhacLanDau = false;
     let nguoiDungChuDongTat = false;
     let dangChoPhat = false;
@@ -1967,6 +2007,7 @@
 
     function kichHoatNhacLanDau(e) {
       if (daBatNhacLanDau || nguoiDungChuDongTat) return;
+      if (manHinhChao && manHinhChao.isConnected && manHinhChao.style.opacity !== '0') return;
       if (e && e.target instanceof Node && nutAmThanh && nutAmThanh.contains(e.target)) return;
 
       // Tránh gọi play() dồn dập khi cuộn mượt trên máy tính gây ngắt Promise (AbortError)
@@ -1988,17 +2029,33 @@
         capNhatGiaoDienPhat(false);
       });
 
-      // Lắng nghe capture + passive để nhận cuộn trang & tương tác trên máy tính và điện thoại mượt mà
+      // Lắng nghe capture + passive để nhận tương tác dự phòng sau khi đóng màn hình chào
       suKienTuongTacDau.forEach((suKien) => {
         window.addEventListener(suKien, kichHoatNhacLanDau, { capture: true, passive: true });
       });
+    }
 
-      // Thử tự phát khi tải trang (nếu trình duyệt máy tính đã cấp quyền phát âm thanh)
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', thuPhatNhacNen, { once: true });
-      } else {
+    // Màn hình chào mừng & kích hoạt phát nhạc ngay khi bấm "KHÁM PHÁ NGAY"
+    if (manHinhChao && nutKhamPhaNgay) {
+      document.body.style.overflow = 'hidden';
+
+      nutKhamPhaNgay.addEventListener('click', (e) => {
+        e.stopPropagation();
+
+        // Phát nhạc đồng bộ ngay trong sự kiện click (đảm bảo 100% trên mobile & máy tính)
+        nguoiDungChuDongTat = false;
         thuPhatNhacNen();
-      }
+
+        // Mờ dần và ẩn màn hình chào
+        manHinhChao.style.opacity = '0';
+        manHinhChao.style.pointerEvents = 'none';
+        document.body.style.overflow = '';
+        setTimeout(() => {
+          if (manHinhChao && manHinhChao.parentNode) {
+            manHinhChao.parentNode.removeChild(manHinhChao);
+          }
+        }, 750);
+      });
     }
 
     // Nút tròn bật/tắt nhạc ở góc dưới màn hình
