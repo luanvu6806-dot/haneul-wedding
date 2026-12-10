@@ -1922,24 +1922,24 @@
       e.preventDefault();
       if (nutGuiBieuMau.disabled) return;
 
-      const hoTen = (document.getElementById('ho-ten')?.value || '').trim();
-      const email = (document.getElementById('thu-dien-tu')?.value || '').trim();
-      const soDienThoai = (document.getElementById('so-dien-thoai')?.value || '').trim();
-      const ngayCuoi = document.getElementById('ngay-cuoi')?.value || '';
-      const diaDiem = (document.getElementById('dia-diem')?.value || '').trim();
-      const quyMo = document.getElementById('so-luong-khach')?.value || '';
-      const goiDichVu = document.getElementById('goi-quan-tam')?.value || '';
-      const ghiChu = (document.getElementById('loi-nhan')?.value || '').trim();
+      const hoTen = document.getElementById('ho-ten').value.trim();
+      const email = document.getElementById('thu-dien-tu').value.trim();
+      const soDienThoai = document.getElementById('so-dien-thoai').value.trim();
+      const ngayCuoi = document.getElementById('ngay-cuoi').value;
+      const diaDiem = document.getElementById('dia-diem').value.trim();
+      const quyMo = document.getElementById('so-luong-khach').value;
+      const goiDichVu = document.getElementById('goi-quan-tam').value;
+      const ghiChu = document.getElementById('loi-nhan').value.trim();
 
-      const formData = new FormData();
-      formData.append('hoTen', hoTen);
-      formData.append('soDienThoai', soDienThoai);
-      formData.append('ngayCuoi', ngayCuoi);
-      formData.append('goiDichVu', goiDichVu);
-      formData.append('diaDiem', diaDiem);
-      formData.append('quyMo', quyMo);
-      formData.append('email', email);
-      formData.append('ghiChu', ghiChu);
+      const duLieuGui = new URLSearchParams();
+      duLieuGui.append('hoTen', hoTen);
+      duLieuGui.append('soDienThoai', soDienThoai);
+      duLieuGui.append('ngayCuoi', ngayCuoi);
+      duLieuGui.append('goiDichVu', goiDichVu);
+      duLieuGui.append('diaDiem', diaDiem);
+      duLieuGui.append('quyMo', quyMo);
+      duLieuGui.append('email', email);
+      duLieuGui.append('ghiChu', ghiChu);
 
       chuNutGui.textContent = 'Đang gửi...';
       vongXoayTai.classList.remove('hidden');
@@ -1949,7 +1949,7 @@
       try {
         await fetch(GOOGLE_SHEETS_WEB_APP_URL, {
           method: 'POST',
-          body: formData,
+          body: duLieuGui,
           mode: 'no-cors'
         });
 
