@@ -1923,27 +1923,24 @@
       if (nutGuiBieuMau.disabled) return;
 
       const hoTen = (document.getElementById('ho-ten')?.value || '').trim();
-      const thuDienTu = (document.getElementById('thu-dien-tu')?.value || '').trim();
+      const email = (document.getElementById('thu-dien-tu')?.value || '').trim();
       const soDienThoai = (document.getElementById('so-dien-thoai')?.value || '').trim();
       const ngayCuoi = document.getElementById('ngay-cuoi')?.value || '';
       const diaDiem = (document.getElementById('dia-diem')?.value || '').trim();
       const selectKhach = document.getElementById('so-luong-khach');
-      const soLuongKhach = selectKhach ? selectKhach.options[selectKhach.selectedIndex]?.text || selectKhach.value : '';
+      const quyMo = selectKhach ? selectKhach.options[selectKhach.selectedIndex]?.text || selectKhach.value : '';
       const goiDichVu = document.getElementById('goi-quan-tam')?.value || '';
-      const loiNhan = (document.getElementById('loi-nhan')?.value || '').trim();
-
-      const cacMucGhiChu = [];
-      if (loiNhan) cacMucGhiChu.push(loiNhan);
-      if (thuDienTu) cacMucGhiChu.push(`Email: ${thuDienTu}`);
-      if (diaDiem) cacMucGhiChu.push(`Địa điểm: ${diaDiem}`);
-      if (soLuongKhach) cacMucGhiChu.push(`Quy mô: ${soLuongKhach}`);
+      const ghiChu = (document.getElementById('loi-nhan')?.value || '').trim();
 
       const formData = new FormData();
       formData.append('hoTen', hoTen);
       formData.append('soDienThoai', soDienThoai);
       formData.append('ngayCuoi', ngayCuoi);
       formData.append('goiDichVu', goiDichVu);
-      formData.append('ghiChu', cacMucGhiChu.join(' | '));
+      formData.append('diaDiem', diaDiem);
+      formData.append('quyMo', quyMo);
+      formData.append('email', email);
+      formData.append('ghiChu', ghiChu);
 
       chuNutGui.textContent = 'Đang gửi...';
       vongXoayTai.classList.remove('hidden');
