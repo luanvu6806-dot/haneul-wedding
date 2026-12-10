@@ -1910,7 +1910,7 @@
 
     // Xử lý gửi biểu mẫu tư vấn về Google Sheets qua Apps Script Web App
     const GOOGLE_SHEETS_WEB_APP_URL =
-      'https://script.google.com/macros/s/AKfycbxLa-ZqpDV14txYyOAByrFZ4WATv531GKgDjs3JawdKf7BHrCCz_WqTat138qZ3OXUJ/exec';
+      'https://script.google.com/macros/s/AKfycbx1jko1luOiKne9K4AdJ6TWgvpeGm9cApvA7GTwaw_mjsiBnbwNqUUpb4wSq4OFaOaP/exec';
     const bieuMauTuVan = document.getElementById('bieu-mau-tu-van');
     const nutGuiBieuMau = document.getElementById('nut-gui-bieu-mau');
     const chuNutGui = document.getElementById('chu-nut-gui');
@@ -1922,24 +1922,16 @@
       e.preventDefault();
       if (nutGuiBieuMau.disabled) return;
 
-      const hoTen = document.getElementById('ho-ten').value.trim();
-      const email = document.getElementById('thu-dien-tu').value.trim();
-      const soDienThoai = document.getElementById('so-dien-thoai').value.trim();
-      const ngayCuoi = document.getElementById('ngay-cuoi').value;
-      const diaDiem = document.getElementById('dia-diem').value.trim();
-      const quyMo = document.getElementById('so-luong-khach').value;
-      const goiDichVu = document.getElementById('goi-quan-tam').value;
-      const ghiChu = document.getElementById('loi-nhan').value.trim();
-
-      const duLieuGui = new URLSearchParams();
-      duLieuGui.append('hoTen', hoTen);
-      duLieuGui.append('soDienThoai', soDienThoai);
-      duLieuGui.append('ngayCuoi', ngayCuoi);
-      duLieuGui.append('goiDichVu', goiDichVu);
-      duLieuGui.append('diaDiem', diaDiem);
-      duLieuGui.append('quyMo', quyMo);
-      duLieuGui.append('email', email);
-      duLieuGui.append('ghiChu', ghiChu);
+      const duLieu = {
+        hoTen: document.getElementById('ho-ten').value.trim(),
+        soDienThoai: document.getElementById('so-dien-thoai').value.trim(),
+        ngayCuoi: document.getElementById('ngay-cuoi').value,
+        goiDichVu: document.getElementById('goi-quan-tam').value,
+        diaDiem: document.getElementById('dia-diem').value.trim(),
+        quyMo: document.getElementById('so-luong-khach').value,
+        email: document.getElementById('thu-dien-tu').value.trim(),
+        ghiChu: document.getElementById('loi-nhan').value.trim()
+      };
 
       chuNutGui.textContent = 'Đang gửi...';
       vongXoayTai.classList.remove('hidden');
@@ -1949,8 +1941,9 @@
       try {
         await fetch(GOOGLE_SHEETS_WEB_APP_URL, {
           method: 'POST',
-          body: duLieuGui,
-          mode: 'no-cors'
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(duLieu)
         });
 
         hopThoaiThanhCong.classList.remove('hidden');
