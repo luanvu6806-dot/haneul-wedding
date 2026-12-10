@@ -1398,7 +1398,7 @@
             <label for="ho-ten" class="block text-[11px] uppercase tracking-widest text-vangDong mb-2 font-medium">
               Họ và tên cô dâu chú rể <span class="text-vangDong-nhat">*</span>
             </label>
-            <input type="text" id="ho-ten" required placeholder="ví dụ: Minh Đức & Kim Ngân"
+            <input type="text" id="ho-ten" name="hoTen" required placeholder="ví dụ: Minh Đức & Kim Ngân"
               class="w-full bg-nenToi/80 border border-white/15 focus:border-vangDong text-trangNga px-4 py-3.5 text-sm outline-none transition-colors duration-300 placeholder:text-xamMo" />
           </div>
 
@@ -1407,7 +1407,7 @@
             <label for="thu-dien-tu" class="block text-[11px] uppercase tracking-widest text-vangDong mb-2 font-medium">
               Địa chỉ thư điện tử <span class="text-vangDong-nhat">*</span>
             </label>
-            <input type="email" id="thu-dien-tu" required placeholder="vidu@gmail.com"
+            <input type="email" id="thu-dien-tu" name="email" required placeholder="vidu@gmail.com"
               class="w-full bg-nenToi/80 border border-white/15 focus:border-vangDong text-trangNga px-4 py-3.5 text-sm outline-none transition-colors duration-300 placeholder:text-xamMo" />
           </div>
 
@@ -1417,7 +1417,7 @@
               class="block text-[11px] uppercase tracking-widest text-vangDong mb-2 font-medium">
               Số điện thoại / Zalo <span class="text-vangDong-nhat">*</span>
             </label>
-            <input type="tel" id="so-dien-thoai" required placeholder="0338 865 ..."
+            <input type="tel" id="so-dien-thoai" name="soDienThoai" required placeholder="0338 865 ..."
               class="w-full bg-nenToi/80 border border-white/15 focus:border-vangDong text-trangNga px-4 py-3.5 text-sm outline-none transition-colors duration-300 placeholder:text-xamMo" />
           </div>
 
@@ -1426,7 +1426,7 @@
             <label for="ngay-cuoi" class="block text-[11px] uppercase tracking-widest text-vangDong mb-2 font-medium">
               Ngày diễn ra đám cưới <span class="text-vangDong-nhat">*</span>
             </label>
-            <input type="date" id="ngay-cuoi" required
+            <input type="date" id="ngay-cuoi" name="ngayCuoi" required
               class="w-full bg-nenToi/80 border border-white/15 focus:border-vangDong text-trangNga px-4 py-3 text-sm outline-none transition-colors duration-300" />
           </div>
 
@@ -1435,7 +1435,7 @@
             <label for="dia-diem" class="block text-[11px] uppercase tracking-widest text-vangDong mb-2 font-medium">
               Địa điểm tổ chức (nhà riêng / nhà hàng)
             </label>
-            <input type="text" id="dia-diem" placeholder="ví dụ: Nhà riêng & Thanh Liêm, Ninh Bình..."
+            <input type="text" id="dia-diem" name="diaDiem" placeholder="ví dụ: Nhà riêng & Thanh Liêm, Ninh Bình..."
               class="w-full bg-nenToi/80 border border-white/15 focus:border-vangDong text-trangNga px-4 py-3.5 text-sm outline-none transition-colors duration-300 placeholder:text-xamMo" />
           </div>
 
@@ -1445,7 +1445,7 @@
               class="block text-[11px] uppercase tracking-widest text-vangDong mb-2 font-medium">
               Quy mô khách mời ước tính
             </label>
-            <select id="so-luong-khach"
+            <select id="so-luong-khach" name="quyMo"
               class="w-full bg-nenToi/90 border border-white/15 focus:border-vangDong text-trangNga px-4 py-3.5 text-sm outline-none transition-colors duration-300">
               <option value="duoi-150">Dưới 150 khách (Tiệc thân mật gia đình)</option>
               <option value="150-350" selected>150 - 350 khách (Quy mô vừa phải)</option>
@@ -1461,7 +1461,7 @@
           <label for="goi-quan-tam" class="block text-[11px] uppercase tracking-widest text-vangDong mb-2 font-medium">
             Gói dịch vụ quan tâm
           </label>
-          <select id="goi-quan-tam"
+          <select id="goi-quan-tam" name="goiDichVu"
             class="w-full bg-nenToi/90 border border-white/15 focus:border-vangDong text-trangNga px-4 py-3.5 text-sm outline-none transition-colors duration-300">
             <option value="Gói Phóng Sự Cưới &amp; Hỏi (7.000.000₫)" selected>
               Gói Phóng Sự Cưới &amp; Hỏi (7.000.000₫ - 2 thợ phóng sự - Được chọn nhiều nhất)
@@ -1483,7 +1483,7 @@
           <label for="loi-nhan" class="block text-[11px] uppercase tracking-widest text-vangDong mb-2 font-medium">
             Lời nhắn gửi hoặc mong muốn riêng
           </label>
-          <textarea id="loi-nhan" rows="3"
+          <textarea id="loi-nhan" name="ghiChu" rows="3"
             placeholder="Hai bạn có nghi lễ đặc biệt nào không (lời thề riêng, văn nghệ bất ngờ, quẩy mừng sau tiệc)? Hãy chia sẻ cùng chúng tôi nhé..."
             class="w-full bg-nenToi/80 border border-white/15 focus:border-vangDong text-trangNga px-4 py-3.5 text-sm outline-none transition-colors duration-300 placeholder:text-xamMo resize-none"></textarea>
         </div>
@@ -1927,8 +1927,7 @@
       const soDienThoai = (document.getElementById('so-dien-thoai')?.value || '').trim();
       const ngayCuoi = document.getElementById('ngay-cuoi')?.value || '';
       const diaDiem = (document.getElementById('dia-diem')?.value || '').trim();
-      const selectKhach = document.getElementById('so-luong-khach');
-      const quyMo = selectKhach ? selectKhach.options[selectKhach.selectedIndex]?.text || selectKhach.value : '';
+      const quyMo = document.getElementById('so-luong-khach')?.value || '';
       const goiDichVu = document.getElementById('goi-quan-tam')?.value || '';
       const ghiChu = (document.getElementById('loi-nhan')?.value || '').trim();
 
