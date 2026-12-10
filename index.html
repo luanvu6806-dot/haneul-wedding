@@ -1908,7 +1908,9 @@
       hienThiCamNhan(trangCamNhanHienTai + 1);
     }, 7000);
 
-    // Xử lý gửi biểu mẫu tư vấn
+    // Xử lý gửi biểu mẫu tư vấn về Google Sheets qua Apps Script Web App
+    const GOOGLE_SHEETS_WEB_APP_URL =
+      'https://script.google.com/macros/s/AKfycbyb9I_flELM27CHEq9oc6o4AQkMZy1LaB5dbaaIuO7Z2pEqvKg-3ufJkVbcHzZPRJ7P/exec';
     const bieuMauTuVan = document.getElementById('bieu-mau-tu-van');
     const nutGuiBieuMau = document.getElementById('nut-gui-bieu-mau');
     const chuNutGui = document.getElementById('chu-nut-gui');
@@ -1916,22 +1918,57 @@
     const hopThoaiThanhCong = document.getElementById('hop-thoai-thanh-cong');
     const nutDongThanhCong = document.getElementById('nut-dong-thanh-cong');
 
-    bieuMauTuVan.addEventListener('submit', (e) => {
+    bieuMauTuVan.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (nutGuiBieuMau.disabled) return;
 
-      chuNutGui.textContent = "Đang gửi yêu cầu tư vấn...";
+      const hoTen = (document.getElementById('ho-ten')?.value || '').trim();
+      const thuDienTu = (document.getElementById('thu-dien-tu')?.value || '').trim();
+      const soDienThoai = (document.getElementById('so-dien-thoai')?.value || '').trim();
+      const ngayCuoi = document.getElementById('ngay-cuoi')?.value || '';
+      const diaDiem = (document.getElementById('dia-diem')?.value || '').trim();
+      const selectKhach = document.getElementById('so-luong-khach');
+      const soLuongKhach = selectKhach ? selectKhach.options[selectKhach.selectedIndex]?.text || selectKhach.value : '';
+      const goiDichVu = document.getElementById('goi-quan-tam')?.value || '';
+      const loiNhan = (document.getElementById('loi-nhan')?.value || '').trim();
+
+      const cacMucGhiChu = [];
+      if (loiNhan) cacMucGhiChu.push(loiNhan);
+      if (thuDienTu) cacMucGhiChu.push(`Email: ${thuDienTu}`);
+      if (diaDiem) cacMucGhiChu.push(`Địa điểm: ${diaDiem}`);
+      if (soLuongKhach) cacMucGhiChu.push(`Quy mô: ${soLuongKhach}`);
+
+      const formData = new FormData();
+      formData.append('hoTen', hoTen);
+      formData.append('soDienThoai', soDienThoai);
+      formData.append('ngayCuoi', ngayCuoi);
+      formData.append('goiDichVu', goiDichVu);
+      formData.append('ghiChu', cacMucGhiChu.join(' | '));
+
+      chuNutGui.textContent = 'Đang gửi...';
       vongXoayTai.classList.remove('hidden');
       nutGuiBieuMau.disabled = true;
+      nutGuiBieuMau.classList.add('opacity-70', 'cursor-not-allowed');
 
-      setTimeout(() => {
-        chuNutGui.textContent = "Gửi Yêu Cầu Tư Vấn";
-        vongXoayTai.classList.add('hidden');
-        nutGuiBieuMau.disabled = false;
+      try {
+        await fetch(GOOGLE_SHEETS_WEB_APP_URL, {
+          method: 'POST',
+          body: formData,
+          mode: 'no-cors'
+        });
 
         hopThoaiThanhCong.classList.remove('hidden');
         hopThoaiThanhCong.classList.add('flex');
         bieuMauTuVan.reset();
-      }, 1100);
+      } catch (loi) {
+        console.error('Lỗi gửi biểu mẫu tư vấn:', loi);
+        alert('Không thể gửi yêu cầu lúc này. Vui lòng kiểm tra kết nối mạng và thử lại.');
+      } finally {
+        chuNutGui.textContent = 'Gửi Yêu Cầu Tư Vấn';
+        vongXoayTai.classList.add('hidden');
+        nutGuiBieuMau.disabled = false;
+        nutGuiBieuMau.classList.remove('opacity-70', 'cursor-not-allowed');
+      }
     });
 
     nutDongThanhCong.addEventListener('click', () => {
